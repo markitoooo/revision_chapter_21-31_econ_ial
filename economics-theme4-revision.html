@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economics Theme 4 — Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf8;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #e5e5e0;
+  --soft: #f3f3f0;
+
+  /* Highlighter colours */
+  --hl-yellow: #fff176;
+  --hl-green: #b9f6ca;
+  --hl-pink: #fce4ec;
+  --hl-blue: #e3f2fd;
+  --hl-orange: #ffe0b2;
+  --hl-purple: #f3e5f5;
+
+  /* Key colour accents */
+  --key-green: #2e7d32;
+  --key-red: #c62828;
+  --key-blue: #1565c0;
+  --key-orange: #e65100;
+  --key-purple: #6a1b9a;
+
+  --sidebar: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar {
+  width: var(--sidebar);
+  min-height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  left: 0; top: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 28px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h1 {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.sidebar-header p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Progress */
+.progress-section {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  background: var(--soft);
+  border-radius: 99px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2e7d32;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* Nav links */
+.nav-section-label {
+  padding: 12px 20px 4px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.3;
+}
+
+.nav-link:hover { background: var(--soft); color: var(--text); }
+.nav-link.active { 
+  color: var(--text); 
+  background: var(--soft); 
+  border-left-color: #1565c0;
+  font-weight: 500;
+}
+.nav-link.done .nav-check { color: #2e7d32; }
+.nav-link .nav-ch { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--muted); width: 28px; flex-shrink: 0; }
+.nav-link .nav-check { margin-left: auto; font-size: 12px; }
+
+.nav-link-final {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1565c0;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.nav-link-final:hover { background: var(--hl-blue); }
+
+/* ---- MAIN ---- */
+#main {
+  margin-left: var(--sidebar);
+  flex: 1;
+  max-width: 800px;
+  padding: 48px 52px;
+}
+
+/* ---- HOME ---- */
+.home-hero {
+  padding: 40px 0 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.home-hero h2 {
+  font-family: 'Lora', serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.home-hero p { color: var(--muted); max-width: 520px; }
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.chapter-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chapter-card:hover { border-color: #1565c0; box-shadow: 0 2px 12px rgba(21,101,192,0.1); }
+.chapter-card.done { border-left: 3px solid #2e7d32; }
+
+.chapter-card .card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.chapter-card .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.chapter-card .card-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---- CHAPTER VIEW ---- */
+.chapter-view {}
+
+.chapter-top {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 32px;
+}
+
+.chapter-top .ch-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.chapter-top h2 {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.chapter-top .pack-ref {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+}
+
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+
+/* ---- NOTES STYLING ---- */
+.notes-section {
+  margin-bottom: 36px;
+}
+
+.notes-section h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* HIGHLIGHTERS */
+.hl { padding: 1px 4px; border-radius: 3px; font-weight: 500; }
+.hl-y { background: var(--hl-yellow); color: #5a4700; }
+.hl-g { background: var(--hl-green); color: var(--key-green); }
+.hl-p { background: var(--hl-pink); color: var(--key-red); }
+.hl-b { background: var(--hl-blue); color: var(--key-blue); }
+.hl-o { background: var(--hl-orange); color: var(--key-orange); }
+.hl-v { background: var(--hl-purple); color: var(--key-purple); }
+
+/* KEY TERMS TABLE */
+.terms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.terms-table tr { border-bottom: 1px solid var(--border); }
+.terms-table tr:last-child { border-bottom: none; }
+
+.terms-table td {
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+.terms-table td:first-child {
+  font-weight: 600;
+  width: 36%;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* BULLET LIST */
+.note-list {
+  list-style: none;
+  font-size: 14px;
+}
+
+.note-list li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  color: #2a2a2a;
+}
+
+.note-list li:last-child { border-bottom: none; }
+
+.note-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-size: 12px;
+  top: 8px;
+}
+
+/* PRO/CON lists */
+.pro-con {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.pro-con-col h4 {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid;
+}
+
+.pros h4 { color: var(--key-green); border-color: var(--key-green); }
+.cons h4 { color: var(--key-red); border-color: var(--key-red); }
+
+.pro-con-col li {
+  padding: 5px 0 5px 18px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  color: #2a2a2a;
+  list-style: none;
+}
+
+.pro-con-col li:last-child { border-bottom: none; }
+
+.pros li::before { content: '+'; position: absolute; left: 0; color: var(--key-green); font-weight: 700; }
+.cons li::before { content: '−'; position: absolute; left: 0; color: var(--key-red); font-weight: 700; }
+
+/* FORMULA BOX */
+.formula-box {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid #1565c0;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text);
+}
+
+.formula-box .formula-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-style: normal;
+}
+
+/* EXAM TIP */
+.exam-tip {
+  background: var(--hl-yellow);
+  border-left: 3px solid #f9a825;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+.exam-tip strong { color: #5a4700; }
+
+/* CALLOUT */
+.callout {
+  background: var(--hl-blue);
+  border-left: 3px solid #1565c0;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin: 16px 0;
+  color: #0d2b4e;
+}
+
+/* ---- SVG GRAPHS ---- */
+.graph-container {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.graph-container .graph-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.graph-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.graph-container .graph-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ---- FLASHCARDS ---- */
+.flashcard-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.fc-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s;
+}
+
+.fc-dot.correct { background: #2e7d32; }
+.fc-dot.wrong { background: #c62828; }
+.fc-dot.current { background: #1565c0; }
+
+.flashcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 40px;
+  min-height: 200px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s;
+  user-select: none;
+}
+
+.flashcard:hover { border-color: #1565c0; }
+
+.flashcard .fc-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.flashcard .fc-q {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.flashcard .fc-a {
+  display: none;
+  background: var(--hl-green);
+  border-radius: 6px;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1a3a1a;
+  border-left: 3px solid #2e7d32;
+}
+
+.flashcard .fc-a.show { display: block; }
+
+.flashcard .fc-hint {
+  font-size: 12px;
+  color: var(--muted);
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+}
+
+.fc-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+.fc-btn {
+  padding: 10px 28px;
+  border-radius: 6px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fc-btn-wrong { background: var(--hl-pink); color: var(--key-red); border: 1px solid #f8bbd9; }
+.fc-btn-wrong:hover { background: #f8bbd9; }
+.fc-btn-got { background: var(--hl-green); color: var(--key-green); border: 1px solid #a5d6a7; }
+.fc-btn-got:hover { background: #a5d6a7; }
+
+.fc-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fc-nav button {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s;
+}
+
+.fc-nav button:hover { border-color: var(--text); color: var(--text); }
+
+.fc-score {
+  text-align: center;
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.fc-score .score-num {
+  font-family: 'Lora', serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 16px 0;
+}
+
+/* ---- MCQ ---- */
+.mcq-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 2px solid var(--border);
+}
+
+.mcq-section h3 {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.mcq-q {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.mcq-q .q-text {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.mcq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+  background: var(--bg);
+}
+
+.mcq-option:hover { border-color: #1565c0; background: var(--hl-blue); }
+.mcq-option.correct { background: var(--hl-green); border-color: #a5d6a7; color: var(--key-green); }
+.mcq-option.wrong { background: var(--hl-pink); border-color: #f8bbd9; color: var(--key-red); }
+.mcq-option.reveal-correct { background: var(--hl-green); border-color: #a5d6a7; }
+
+.mcq-option input { margin-top: 2px; flex-shrink: 0; }
+
+.mcq-explanation {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--border);
+}
+
+.mcq-explanation.show { display: block; }
+
+.mcq-submit {
+  background: var(--text);
+  color: var(--white);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.15s;
+}
+
+.mcq-submit:hover { opacity: 0.8; }
+
+.mcq-result {
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* Chapter complete CTA */
+.chapter-cta {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.8; }
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-secondary:hover { border-color: var(--text); }
+
+/* FINAL QUIZ */
+.final-quiz-header {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 32px;
+}
+
+.final-quiz-header h2 {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  :root { --sidebar: 0px; }
+  #sidebar { display: none; }
+  #main { margin-left: 0; padding: 24px 20px; }
+  .pro-con { grid-template-columns: 1fr; }
+  .chapter-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>Economics<br>Theme 4</h1>
+    <p>Edexcel A · Revision Guide</p>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="progressText">0 / 10</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Chapters</div>
+  <div id="navLinks"></div>
+
+  <div class="nav-link-final" onclick="showFinalQuiz()">
+    📝 Final Quiz (All Chapters)
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+  <div id="view"></div>
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const CHAPTERS = [
+  {
+    id: 21,
+    title: "Characteristics & Causes of Globalisation",
+    pack: "Pack 1 · Pages 1–2",
+    notes: `
+<div class="notes-section">
+  <h3>What is Globalisation?</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-y">Globalisation</span></td><td>The deepening of relationships between countries — increasing cross-border trade, investment, migration and the spread of ideas.</td></tr>
+    <tr><td><span class="hl hl-p">De-globalisation</span></td><td>A <em>reversal</em> of the globalisation process — countries become less economically integrated.</td></tr>
+    <tr><td><span class="hl hl-o">Slowbalisation</span></td><td>A <em>slowdown in speed</em> of globalisation — not a reversal, just decelerating integration.</td></tr>
+    <tr><td><span class="hl hl-b">MNCs / TNCs</span></td><td>Multinational/transnational companies — operate in more than one country. Example: Apple (HQ USA, manufacture Asia, sell globally).</td></tr>
+    <tr><td><span class="hl hl-g">FDI</span></td><td>Foreign Direct Investment — investment in physical assets (factories, offices) in another country.</td></tr>
+    <tr><td><span class="hl hl-v">Offshoring</span></td><td>Moving a business function to another country (not necessarily outsourced).</td></tr>
+    <tr><td><span class="hl hl-v">Outsourcing</span></td><td>Contracting a business function to a third-party firm.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Causes of Globalisation</h3>
+  <ul class="note-list">
+    <li><strong>Containerisation</strong> — standardised shipping containers dramatically reduced transport/freight costs</li>
+    <li><strong>Lower trade barriers</strong> — WTO agreements, trading blocs (EU, ASEAN) reduced tariffs and quotas</li>
+    <li><strong>Growth of MNCs</strong> — corporations expanded production globally seeking lower costs</li>
+    <li><strong>Rising FDI flows</strong> — capital moved freely across borders into emerging markets</li>
+    <li><strong>Technology & communications</strong> — internet, faster computing made global coordination cheap</li>
+    <li><strong>Greater labour migration</strong> — emergence of a global labour force</li>
+    <li><strong>Spread of manufacturing systems</strong> — lean production, just-in-time techniques shared globally</li>
+    <li><strong>Geopolitical change</strong> — fall of USSR, China joining WTO opened new markets</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Characteristics of Globalisation</h3>
+  <ul class="note-list">
+    <li>Increased trade in goods and services — <span class="hl hl-y">higher trade-to-GDP ratios</span></li>
+    <li>More capital transfers and capital liberalisation — FDI, cross-border ownership</li>
+    <li><span class="hl hl-b">Global branding</span> — same brands sold worldwide (Coca-Cola, Apple)</li>
+    <li>Greater specialisation and division of <span class="hl hl-g">global labour</span> — outsourcing, offshoring</li>
+    <li>Labour migration within and between countries</li>
+    <li>Shifting balance of economic power from developed → emerging markets (China, India)</li>
+    <li><span class="hl hl-p">De-industrialisation</span> in developed economies — manufacturing moves to lower-cost countries</li>
+    <li>Increasing <span class="hl hl-y">interdependency</span> of economic agents — shocks spread globally</li>
+  </ul>
+</div>
+
+<div class="exam-tip">
+  <strong>⭐ Exam tip:</strong> Always link globalisation to <em>both</em> causes AND consequences. A question asking "discuss the causes of globalisation" wants named causes with explanation — containerisation + freight costs is a classic A-grade point.
+</div>`,
+
+    graphs: [],
+
+    flashcards: [
+      ["Define globalisation", "The deepening of relationships between countries — increasing cross-border trade, investment, migration and spread of ideas."],
+      ["What is an MNC/TNC?", "A company that operates in more than one country — HQ in one country, production in another, selling globally (e.g. Apple, Nike)."],
+      ["What is FDI?", "Foreign Direct Investment — investment in physical assets (factories, offices) in another country, giving the investor control over the asset."],
+      ["Give 4 causes of globalisation", "1. Containerisation (lower freight costs) 2. Trade liberalisation (WTO, trading blocs) 3. Growth of MNCs 4. Technology & internet 5. Rising FDI flows (any 4)"],
+      ["What is the difference between offshoring and outsourcing?", "Offshoring = moving a function to another country. Outsourcing = contracting a function to a third-party. Both can occur simultaneously."],
+      ["What is slowbalisation?", "A slowdown in the speed of globalisation — integration continues but at a slower pace, not a full reversal."],
+      ["What is de-industrialisation?", "The decline of manufacturing in developed economies as production moves to lower-cost countries, often causing structural unemployment."],
+      ["Give 3 characteristics of globalisation", "Higher trade-to-GDP ratios, global branding, greater labour migration, rising FDI flows, interdependency of economies (any 3)."],
+      ["Why did containerisation accelerate globalisation?", "Standardised shipping containers dramatically reduced the cost and time of transporting goods internationally, making global supply chains profitable."],
+      ["How did geopolitical change contribute to globalisation?", "Events like China joining the WTO (2001) and the fall of the USSR opened vast new markets and labour forces to global trade."]
+    ],
+
+    mcq: [
+      {
+        q: "Which of the following best defines 'slowbalisation'?",
+        opts: ["A reversal of globalisation", "A slowdown in the rate of globalisation", "The replacement of global trade with regional trade", "The decline of MNC activity"],
+        answer: 1,
+        explain: "Slowbalisation refers to globalisation continuing but at a slower pace — it does NOT imply a reversal."
+      },
+      {
+        q: "Which factor most directly caused a fall in global transport costs, accelerating globalisation?",
+        opts: ["Growth of MNCs", "WTO agreements", "Containerisation", "Labour migration"],
+        answer: 2,
+        explain: "Containerisation standardised shipping and dramatically reduced freight costs, making international trade far more economical."
+      },
+      {
+        q: "De-industrialisation in developed economies is BEST described as:",
+        opts: ["A rise in industrial output in developed countries", "A decline of manufacturing as it moves to lower-cost countries", "The end of all international trade", "A growth in the agricultural sector"],
+        answer: 1,
+        explain: "De-industrialisation occurs when manufacturing shrinks in developed economies as MNCs relocate production to cheaper locations."
+      },
+      {
+        q: "FDI stands for:",
+        opts: ["Foreign Deficit Index", "Federal Direct Investment", "Foreign Direct Investment", "Free Domestic Interest"],
+        answer: 2,
+        explain: "FDI = Foreign Direct Investment — investment in physical assets in another country, giving the investor managerial control."
+      }
+    ]
+  },
+
+  {
+    id: 22,
+    title: "Effects of Globalisation",
+    pack: "Pack 1 · Pages 1–2",
+    notes: `
+<div class="notes-section">
+  <h3>Benefits of Globalisation</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Benefits (Pros)</h4>
+      <ul>
+        <li><span class="hl hl-g">Economies of scale</span> — larger global markets allow greater productive efficiency</li>
+        <li>More <span class="hl hl-g">cost-reducing innovation</span> — increased competition reduces monopoly profits</li>
+        <li><span class="hl hl-g">Lower consumer prices</span> / better quality — increased consumer surplus</li>
+        <li>Faster economic growth — higher per capita incomes, <span class="hl hl-g">reduced extreme poverty</span></li>
+        <li>Freer movement of labour — relieves skill shortages, promotes tech transfer</li>
+        <li>Greater consumer choice</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Costs (Cons)</h4>
+      <ul>
+        <li><span class="hl hl-p">Rising inequality</span> — gains unevenly distributed, social tensions increase</li>
+        <li><span class="hl hl-p">Environmental costs</span> — deforestation, CO₂ emissions, loss of biodiversity</li>
+        <li><span class="hl hl-p">Systemic risk</span> — shocks in one region spread globally (2008 GFC)</li>
+        <li>Trade imbalances — surpluses/deficits create protectionist tensions</li>
+        <li><span class="hl hl-p">Structural unemployment</span> — outsourcing to lower-cost countries</li>
+        <li><span class="hl hl-p">Tax avoidance</span> — MNCs use tax havens (e.g. Ireland, Luxembourg)</li>
+        <li>Brain drains from developing countries</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Impact on Developed vs Developing Countries</h3>
+  <table class="terms-table">
+    <tr>
+      <td><strong>Developed — Benefits</strong></td>
+      <td>Access to global markets, FDI attraction, improved productivity & innovation through competition</td>
+    </tr>
+    <tr>
+      <td><strong>Developed — Costs</strong></td>
+      <td>Job displacement (structural unemployment), rising income inequality, environmental degradation</td>
+    </tr>
+    <tr>
+      <td><strong>Developing — Benefits</strong></td>
+      <td>Access to global markets, inflow of FDI, access to technology & knowledge transfer</td>
+    </tr>
+    <tr>
+      <td><strong>Developing — Costs</strong></td>
+      <td><span class="hl hl-p">Primary product dependency</span>, exploitation of labour, environmental degradation, brain drains</td>
+    </tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Causes of De-globalisation</h3>
+  <ul class="note-list">
+    <li><strong>Protectionism</strong> — tariffs, quotas, trade barriers rising (e.g. US–China trade war)</li>
+    <li><strong>Economic shocks</strong> — recessions reduce reliance on global supply chains</li>
+    <li><strong>Changing trade agreements</strong> — e.g. Brexit disrupted EU–UK trade</li>
+    <li><strong>Environmental concerns</strong> — local production to cut carbon footprint</li>
+    <li><strong>Health crises</strong> — pandemics disrupt travel, trade, supply chains (COVID-19)</li>
+    <li><strong>Economic nationalism</strong> — 'Buy American', 'Made in UK' policies</li>
+  </ul>
+</div>
+
+<div class="callout">
+  <strong>📊 Key concept — Systemic Risk:</strong> Because economies are interdependent, a financial crisis in one country rapidly spreads to others. The 2008 Global Financial Crisis started in US subprime mortgage markets but caused a global recession — a direct consequence of globalisation.
+</div>
+
+<div class="exam-tip">
+  <strong>⭐ Exam tip:</strong> When evaluating effects, consider WHO benefits — the gains from globalisation flow mainly to <span class="hl hl-y">capital owners</span>, not necessarily to workers. This links to rising inequality within countries.
+</div>`,
+
+    graphs: [],
+
+    flashcards: [
+      ["Give 3 economic benefits of globalisation", "Economies of scale, lower consumer prices, faster economic growth, greater innovation through competition (any 3)."],
+      ["Give 3 economic costs of globalisation", "Rising inequality, systemic risk (shocks spread globally), structural unemployment, environmental damage, tax avoidance by MNCs (any 3)."],
+      ["What is systemic risk in the context of globalisation?", "When a financial shock in one economy rapidly spreads to others due to global interdependence — e.g. 2008 GFC spread from US subprime mortgages worldwide."],
+      ["How does globalisation increase inequality WITHIN countries?", "Gains flow mainly to capital owners and high-skilled workers; low-skilled workers face competition from cheaper overseas labour, depressing wages."],
+      ["Why might globalisation cause a brain drain from developing countries?", "Skilled workers (doctors, engineers) migrate to higher-wage developed countries, reducing the stock of human capital in developing economies."],
+      ["Give 2 causes of de-globalisation", "Protectionism (tariffs/trade wars), economic nationalism, health crises (pandemics), environmental concerns, changing trade agreements (Brexit)."],
+      ["How does globalisation affect developing countries' environment?", "MNCs may exploit looser environmental regulations — deforestation, water extraction, CO₂ emissions rise as production relocates."],
+      ["What is tax avoidance by MNCs and why is it a cost of globalisation?", "MNCs shift profits to low-tax jurisdictions (tax havens), reducing tax revenue for governments that host production — reducing public spending capacity."],
+      ["How might globalisation lead to macroeconomic fragility?", "Interdependency means demand shocks, financial crises, or supply disruptions in one country rapidly spread — e.g. pandemic supply chain collapse."],
+      ["What did the 2008 GFC demonstrate about globalisation?", "That integrated global financial markets create systemic risk — the US housing crisis spread to a global recession, showing the downside of economic interdependence."]
+    ],
+
+    mcq: [
+      {
+        q: "Which of the following is a cost of globalisation for developed economies?",
+        opts: ["Access to cheaper imports", "Structural unemployment due to offshoring", "Greater economies of scale", "Increased FDI inflows"],
+        answer: 1,
+        explain: "Developed economies face structural unemployment as manufacturing moves to lower-cost developing countries via offshoring."
+      },
+      {
+        q: "The 2008 Global Financial Crisis is cited as an example of which cost of globalisation?",
+        opts: ["Brain drain", "Trade diversion", "Systemic risk", "Environmental degradation"],
+        answer: 2,
+        explain: "The 2008 GFC showed how financial shocks in one country (US) spread globally — this is systemic risk arising from economic interdependence."
+      },
+      {
+        q: "Which group typically benefits MOST from globalisation?",
+        opts: ["Low-skilled workers in developed economies", "Capital owners and high-skilled workers", "Subsistence farmers", "Small domestic firms"],
+        answer: 1,
+        explain: "Gains from globalisation flow mainly to capital owners (shareholders of MNCs) and high-skilled workers, contributing to within-country inequality."
+      },
+      {
+        q: "A brain drain from a developing country occurs when:",
+        opts: ["Skilled workers migrate to higher-wage developed countries", "MNCs invest in local education", "The government reduces migration", "Capital flows INTO the country"],
+        answer: 0,
+        explain: "Brain drain = skilled workers (doctors, engineers) emigrate to richer countries seeking higher wages, reducing developing countries' human capital."
+      }
+    ]
+  },
+
+  {
+    id: 23,
+    title: "Specialisation & Comparative Advantage",
+    pack: "Pack 1 · Pages 3–4",
+    notes: `
+<div class="notes-section">
+  <h3>Key Definitions</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-b">Absolute Advantage</span></td><td>A country produces a good using <em>fewer resources</em> (lower direct cost) than another — same inputs, more output.</td></tr>
+    <tr><td><span class="hl hl-y">Comparative Advantage</span></td><td>A country produces a good at a <em>lower opportunity cost</em> than another — the key basis for international trade.</td></tr>
+    <tr><td><span class="hl hl-g">International Specialisation</span></td><td>Countries focus on producing goods where they have comparative advantage and trade for the rest.</td></tr>
+    <tr><td><span class="hl hl-o">Competitive Advantage</span></td><td>Access to superior technology or innovation giving a cost/quality edge — goes beyond comparative advantage.</td></tr>
+    <tr><td><span class="hl hl-v">Terms of Trade</span></td><td>The ratio at which one good exchanges for another in trade — must lie between both countries' domestic opportunity cost ratios to benefit both.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Comparative Advantage — The Logic</h3>
+  <div class="formula-box">
+    <div class="formula-title">Key Formula</div>
+    Opportunity cost of X = Units of Y given up ÷ Units of X gained<br><br>
+    Country with <strong>lower opportunity cost of X → comparative advantage in X</strong><br>
+    Specialise and trade → BOTH countries gain even if one has absolute advantage in BOTH
+  </div>
+  <div class="callout">
+    <strong>David Ricardo's insight:</strong> Even if Country A is more productive in EVERYTHING, mutual gains from trade still exist as long as opportunity costs differ. Country A should specialise in what it is <em>relatively</em> better at.
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Assumptions of the Comparative Advantage Model</h3>
+  <ul class="note-list">
+    <li>No <span class="hl hl-p">transport costs</span></li>
+    <li>No <span class="hl hl-p">barriers to trade</span></li>
+    <li><span class="hl hl-p">Homogeneous goods</span> — identical, no branding</li>
+    <li>No economies of scale</li>
+    <li>No <span class="hl hl-p">externalities</span> (environmental costs etc.)</li>
+    <li>Perfect knowledge and factor mobility</li>
+    <li>All resources <span class="hl hl-p">fully employed</span></li>
+  </ul>
+  <div class="exam-tip"><strong>⭐ Exam tip:</strong> These assumptions are evaluation material — in reality none fully hold. Transport costs, barriers, and economies of scale all undermine the pure model.</div>
+</div>
+
+<div class="notes-section">
+  <h3>Why Countries Trade</h3>
+  <ul class="note-list">
+    <li>Increase <span class="hl hl-g">availability</span> of goods/services beyond domestic capacity</li>
+    <li>Greater <span class="hl hl-g">consumer choice</span> and product differentiation</li>
+    <li>Increase efficiency — <span class="hl hl-g">lower costs and prices</span> through specialisation</li>
+    <li>Access goods that cannot be produced domestically (e.g. tropical fruits in UK)</li>
+  </ul>
+</div>`,
+
+    graphs: [
+      {
+        title: "Production Possibility Frontier — Comparative Advantage",
+        svg: `<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="max-width:420px">
+  <!-- Country A PPF -->
+  <line x1="40" y1="240" x2="40" y2="30" stroke="#333" stroke-width="1.5"/>
+  <line x1="40" y1="240" x2="200" y2="240" stroke="#333" stroke-width="1.5"/>
+  <line x1="40" y1="80" x2="160" y2="240" stroke="#1565c0" stroke-width="2"/>
+  <text x="45" y="78" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">Country A</text>
+  <text x="165" y="248" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">160</text>
+  <text x="28" y="83" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">80</text>
+  <!-- Country B PPF -->
+  <line x1="230" y1="240" x2="230" y2="30" stroke="#333" stroke-width="1.5"/>
+  <line x1="230" y1="240" x2="400" y2="240" stroke="#333" stroke-width="1.5"/>
+  <line x1="230" y1="120" x2="380" y2="240" stroke="#c62828" stroke-width="2"/>
+  <text x="235" y="118" font-size="11" fill="#c62828" font-family="Inter,sans-serif">Country B</text>
+  <text x="382" y="248" font-size="11" fill="#c62828" font-family="Inter,sans-serif">150</text>
+  <text x="215" y="124" font-size="11" fill="#c62828" font-family="Inter,sans-serif">60</text>
+  <!-- Axis labels -->
+  <text x="10" y="248" font-size="10" fill="#666" font-family="Inter,sans-serif">0</text>
+  <text x="55" y="265" font-size="11" fill="#666" font-family="Inter,sans-serif">Good X →</text>
+  <text x="5" y="150" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,150)">Good Y</text>
+  <text x="247" y="265" font-size="11" fill="#666" font-family="Inter,sans-serif">Good X →</text>
+  <text x="195" y="150" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 195,150)">Good Y</text>
+  <!-- OC labels -->
+  <text x="55" y="190" font-size="10" fill="#1565c0" font-family="Inter,sans-serif">OC of X = 0.5Y</text>
+  <text x="250" y="190" font-size="10" fill="#c62828" font-family="Inter,sans-serif">OC of X = 0.4Y</text>
+</svg>`,
+        note: "Country B has lower opportunity cost of X (0.4Y vs 0.5Y) → comparative advantage in X. Country A specialises in Y."
+      }
+    ],
+
+    flashcards: [
+      ["What is comparative advantage?", "When a country can produce a good at a LOWER OPPORTUNITY COST than another country — the basis for mutually beneficial trade."],
+      ["What is the difference between absolute and comparative advantage?", "Absolute: produces more with same resources. Comparative: lower opportunity cost. Trade based on comparative, not absolute advantage."],
+      ["Can a country with absolute advantage in BOTH goods still trade beneficially?", "YES — as long as opportunity costs differ, both countries gain from specialising where their comparative advantage lies (Ricardo's insight)."],
+      ["State 4 assumptions of the comparative advantage model", "No transport costs, no trade barriers, homogeneous goods, no economies of scale, perfect knowledge, full employment (any 4)."],
+      ["Why are the assumptions of comparative advantage criticised?", "Transport costs exist; barriers to trade remain; goods are differentiated; economies of scale matter; factor immobility is real — all undermine the model."],
+      ["What is competitive advantage?", "Access to superior technology or innovation giving a firm/country a cost or quality edge — can be created, unlike comparative advantage which comes from factor endowments."],
+      ["What determines whether trade terms are mutually beneficial?", "The terms of trade ratio must lie BETWEEN the two countries' domestic opportunity cost ratios so both gain."],
+      ["Give 3 reasons why countries trade", "Greater availability of goods, lower prices through specialisation, access to products impossible to produce domestically, greater consumer choice."],
+      ["How do economies of scale affect the comparative advantage model?", "With economies of scale, larger producers have lower costs — this can create advantages unrelated to factor endowments, undermining pure comparative advantage."],
+      ["What is international specialisation?", "Countries focusing production on goods/services where they have comparative advantage and trading for the rest, increasing global output."]
+    ],
+
+    mcq: [
+      {
+        q: "Comparative advantage is based on:",
+        opts: ["Absolute productivity levels", "Opportunity cost differences", "Wage levels", "Quality of infrastructure"],
+        answer: 1,
+        explain: "Comparative advantage exists when a country has a lower OPPORTUNITY COST in producing a good, regardless of absolute productivity."
+      },
+      {
+        q: "Country A produces 100 cars OR 200 wheat; Country B produces 60 cars OR 180 wheat. Which country has comparative advantage in cars?",
+        opts: ["Country A (OC = 2 wheat per car)", "Country B (OC = 3 wheat per car)", "Country A (OC = 0.5 cars per wheat)", "Neither — they should not trade"],
+        answer: 0,
+        explain: "A's OC of 1 car = 2 wheat. B's OC of 1 car = 3 wheat. Country A has the LOWER opportunity cost for cars → comparative advantage in cars."
+      },
+      {
+        q: "Which assumption of comparative advantage is most frequently violated in the real world?",
+        opts: ["All resources are fully employed", "There are no transport costs", "Goods are homogeneous", "All three are frequently violated"],
+        answer: 3,
+        explain: "All three assumptions are regularly violated — transport costs exist, unemployment occurs, and goods are differentiated with strong branding."
+      },
+      {
+        q: "David Ricardo's theory shows that mutual gains from trade exist even when one country:",
+        opts: ["Has comparative advantage in all goods", "Has absolute advantage in all goods", "Has no natural resources", "Has a fixed exchange rate"],
+        answer: 1,
+        explain: "Ricardo showed that even if one country is more productive in EVERYTHING (absolute advantage in all), both still gain if opportunity costs differ."
+      }
+    ]
+  },
+
+  {
+    id: 24,
+    title: "Patterns & Volume of World Trade",
+    pack: "Pack 1 · Page 5",
+    notes: `
+<div class="notes-section">
+  <h3>Key Definitions</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-b">Pattern of Trade</span></td><td>The mix of goods/services a country imports and exports AND the range of countries it trades with.</td></tr>
+    <tr><td><span class="hl hl-b">Geographical Pattern</span></td><td>Which countries trade with each other — e.g. UK's main partners.</td></tr>
+    <tr><td><span class="hl hl-b">Commodity Pattern</span></td><td>The type of products traded — primary commodities vs manufactured goods vs services.</td></tr>
+    <tr><td><span class="hl hl-y">Gravity Theory</span></td><td>Countries tend to trade most with nations in <em>closest proximity</em> — proximity reduces transport costs.</td></tr>
+    <tr><td><span class="hl hl-g">Intra-regional Trade</span></td><td>Trade between countries within the same region (e.g. EU internal trade).</td></tr>
+    <tr><td><span class="hl hl-o">Emerging Market</span></td><td>An economy not yet classified as 'developed' — investing heavily in productive capacity (e.g. China, India, Brazil).</td></tr>
+    <tr><td><span class="hl hl-p">Primary Product Dependency</span></td><td>When a country's economy relies heavily on exporting raw materials/commodities — vulnerable to price volatility.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Factors Influencing the Pattern of Trade</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-y">Comparative & absolute advantages</span> — natural factor endowments drive what countries export</li>
+    <li><span class="hl hl-g">Factor endowments</span> — land, labour, capital, enterprise (Heckscher-Ohlin model)</li>
+    <li>Trading blocs and trade agreements — preferential access changes who countries trade with</li>
+    <li>Globalisation, trade liberalisation, protectionism and FDI flows</li>
+    <li>Changes in world incomes and growth rates — rising emerging market incomes shift demand</li>
+    <li>Exchange rate movements — depreciation boosts export competitiveness</li>
+    <li>De-industrialisation — shifts from goods to services trade</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>UK's Pattern of Trade (Know These!)</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-y">46% of UK exports go to EU; 53% of UK imports come from EU</span></li>
+    <li>USA is the largest single-country export market for UK</li>
+    <li>Germany is UK's biggest source of imports (~12%)</li>
+    <li>Main export commodities: petroleum, road vehicles, pharmaceuticals, aerospace, financial services</li>
+    <li>UK runs a <span class="hl hl-g">surplus in services</span> (financial, legal, insurance) but a <span class="hl hl-p">deficit in goods</span></li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Prebisch-Singer Hypothesis</h3>
+  <div class="callout">
+    <strong>Prebisch-Singer:</strong> Real prices of primary commodities tend to <span style="color:var(--key-red)">decline over the long run</span> relative to manufactured goods — because primary products have a <span class="hl hl-p">lower income elasticity of demand (YED)</span>. As global incomes rise, demand for primary goods grows slowly relative to demand for manufactured goods, depressing their relative prices.
+    <br><br>
+    <strong>Implication:</strong> Countries dependent on primary exports face long-run Terms of Trade deterioration → poverty trap.
+  </div>
+</div>`,
+
+    graphs: [],
+
+    flashcards: [
+      ["What is the gravity theory of trade?", "Countries tend to trade most with nations closest to them geographically — proximity reduces transport costs and cultural differences."],
+      ["What is primary product dependency?", "When a country's economy relies heavily on exporting raw materials/commodities, making it vulnerable to global price volatility."],
+      ["What does the Prebisch-Singer Hypothesis state?", "Over the long run, real prices of primary commodities decline relative to manufactured goods because primary goods have lower income elasticity of demand."],
+      ["Why does Prebisch-Singer create a poverty trap?", "Developing countries exporting primary goods earn less over time in real terms, limiting their ability to invest in manufacturing and diversify — trapping them in low income."],
+      ["Give 4 factors influencing a country's pattern of trade", "Comparative advantages, factor endowments, trading blocs, exchange rates, globalisation, world income changes (any 4)."],
+      ["What % of UK exports go to the EU? Why is this significant?", "46% — despite Brexit, the EU remains the UK's largest trading bloc, showing the importance of proximity in trade patterns (gravity theory)."],
+      ["What is intra-regional trade?", "Trade between countries within the same regional bloc (e.g. EU member states trading with each other)."],
+      ["What is an emerging market?", "An economy investing heavily in productive capacity that cannot yet be classified as developed — e.g. China, India, Brazil, Mexico."],
+      ["Why might a country's trade pattern change over time?", "Rising income (shifts away from primary goods), industrialisation, exchange rate changes, new trade agreements, and changes in comparative advantage."],
+      ["How does the commodity pattern of UK trade differ from a developing country?", "UK exports mainly manufactured goods and services (financial services, pharmaceuticals). Developing countries often export primary commodities (raw materials, agricultural goods)."]
+    ],
+
+    mcq: [
+      {
+        q: "The gravity theory of trade suggests countries trade most with:",
+        opts: ["Countries with the lowest wages", "Countries in closest geographic proximity", "Countries with the highest GDP", "Countries sharing a currency"],
+        answer: 1,
+        explain: "The gravity theory says proximity reduces transport costs and cultural barriers, making nearby countries natural trading partners."
+      },
+      {
+        q: "The Prebisch-Singer Hypothesis predicts that over the long run, primary commodity prices:",
+        opts: ["Rise relative to manufactured goods", "Fall relative to manufactured goods", "Stay constant", "Are determined by the WTO"],
+        answer: 1,
+        explain: "Primary goods have low income elasticity of demand — as global incomes rise, demand for them grows slowly, causing relative price decline."
+      },
+      {
+        q: "Which of the following best describes primary product dependency?",
+        opts: ["A country produces mainly industrial goods", "A country relies heavily on commodity exports, making it vulnerable to price fluctuations", "A country imports all its primary products", "A country has a trade surplus in services"],
+        answer: 1,
+        explain: "Primary product dependency = relying on commodity exports (oil, copper, cocoa) — global price swings cause economic instability."
+      },
+      {
+        q: "The UK runs a surplus in which sector of trade?",
+        opts: ["Goods (especially cars)", "Services (financial, legal, insurance)", "Agricultural produce", "Raw materials"],
+        answer: 1,
+        explain: "The UK has a structural deficit in goods trade but a surplus in services — especially financial services, legal, and insurance."
+      }
+    ]
+  },
+
+  {
+    id: 25,
+    title: "The Terms of Trade",
+    pack: "Pack 1 · Page 15",
+    notes: `
+<div class="notes-section">
+  <h3>Definition & Formula</h3>
+  <div class="formula-box">
+    <div class="formula-title">Terms of Trade Index Formula</div>
+    ToT = (Average Export Price Index ÷ Average Import Price Index) × 100<br><br>
+    <strong>IMPROVED ToT:</strong> Index rises → buy MORE imports per unit of exports<br>
+    <strong>DETERIORATED ToT:</strong> Index falls → buy FEWER imports per unit of exports
+  </div>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-g">ToT Improvement</span></td><td>Export prices rise relative to import prices — country can afford more imports per unit of exports. <strong>Higher living standards</strong> in short run.</td></tr>
+    <tr><td><span class="hl hl-p">ToT Deterioration</span></td><td>Export prices fall relative to import prices — fewer imports affordable per unit of exports. <strong>Lower living standards</strong>, less access to capital goods.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>What Causes ToT Changes?</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-g">Currency appreciation</span> → IMPROVEMENT — exports more expensive (higher Px), imports cheaper (lower Pm)</li>
+    <li><span class="hl hl-p">Currency depreciation</span> → DETERIORATION — exports cheaper, imports more expensive</li>
+    <li>Relative inflation rates — higher domestic inflation raises export prices → short-run improvement, but loss of competitiveness</li>
+    <li>Global commodity price changes — important for primary producers</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Consequences of ToT Changes</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Improvement Effects</h4>
+      <ul>
+        <li>Cheaper imported food/medicine → higher standard of living</li>
+        <li>Cheaper imported capital goods → more investment potential</li>
+        <li>May reduce current account deficit if import spending falls</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Deterioration Effects</h4>
+      <ul>
+        <li>More expensive imports → lower standard of living</li>
+        <li>Harder to afford capital/technology imports → lower investment</li>
+        <li>But: may IMPROVE current account if export volume rises (Marshall-Lerner condition)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Prebisch-Singer Link to ToT</h3>
+  <div class="callout">
+    Primary product exporters face a long-run <span class="hl hl-p">ToT deterioration</span>: their export prices fall relative to manufactured imports. This worsens their ability to import technology and capital goods needed for development.
+  </div>
+</div>
+
+<div class="exam-tip"><strong>⭐ Exam tip:</strong> ToT improvement ≠ always good. It may reduce export competitiveness. An improvement via currency appreciation could worsen the current account if export volumes fall significantly.</div>`,
+
+    graphs: [
+      {
+        title: "Terms of Trade Index Over Time",
+        svg: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+  <line x1="50" y1="180" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="180" x2="380" y2="180" stroke="#333" stroke-width="1.5"/>
+  <!-- Base line at 100 -->
+  <line x1="50" y1="110" x2="380" y2="110" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- ToT line for primary product country (declining) -->
+  <polyline points="50,90 100,95 150,108 200,120 250,135 300,148 350,162" fill="none" stroke="#c62828" stroke-width="2.5"/>
+  <!-- ToT line for manufactured exporter (improving) -->
+  <polyline points="50,90 100,85 150,78 200,72 250,66 300,60 350,55" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+  <!-- Labels -->
+  <text x="355" y="158" font-size="11" fill="#c62828" font-family="Inter,sans-serif">Primary</text>
+  <text x="355" y="52" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">Manufact.</text>
+  <text x="360" y="113" font-size="10" fill="#999" font-family="Inter,sans-serif">100</text>
+  <text x="20" y="185" font-size="10" fill="#666" font-family="Inter,sans-serif">0</text>
+  <text x="55" y="198" font-size="11" fill="#666" font-family="Inter,sans-serif">Time →</text>
+  <text x="5" y="120" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,120)">ToT Index</text>
+</svg>`,
+        note: "Prebisch-Singer: primary product exporters face long-run ToT deterioration relative to manufactured goods exporters."
+      }
+    ],
+
+    flashcards: [
+      ["State the Terms of Trade formula", "ToT = (Average Export Price Index ÷ Average Import Price Index) × 100"],
+      ["What does a ToT index rising from 100 to 110 mean?", "An IMPROVEMENT — the country can now buy 10% more imports per unit of exports. Export prices have risen relative to import prices."],
+      ["What does a ToT index falling from 100 to 90 mean?", "A DETERIORATION — the country can buy fewer imports per unit of exports. Real purchasing power of exports has fallen."],
+      ["How does currency appreciation affect the ToT?", "Appreciation → IMPROVEMENT. Exports become more expensive (Px ↑), imports cheaper (Pm ↓) → ToT index rises."],
+      ["How does currency depreciation affect the ToT?", "Depreciation → DETERIORATION. Exports cheaper (Px ↓), imports more expensive (Pm ↑) → ToT index falls."],
+      ["Why can a ToT improvement be harmful?", "Higher export prices reduce price competitiveness of exports, potentially reducing export volume and worsening the current account."],
+      ["Link Prebisch-Singer to Terms of Trade", "Primary exporters face long-run ToT deterioration because primary good prices fall relative to manufactured goods — worsening ability to import capital goods for development."],
+      ["What is the impact of a ToT deterioration on living standards?", "Imports become more expensive → consumer prices rise, real incomes fall → lower standard of living. Also harder to import capital goods for investment."],
+      ["What might cause a ToT improvement for a country?", "Currency appreciation, domestic deflation/lower inflation relative to trading partners, or global rise in demand for that country's exports raising their price."],
+      ["Why does the ToT matter for developing countries especially?", "They often rely on commodity exports — Prebisch-Singer predicts long-run deterioration, reducing their real income and ability to fund imports of capital and technology."]
+    ],
+
+    mcq: [
+      {
+        q: "A country's export price index rises from 100 to 115 while its import price index stays at 100. The ToT index is now:",
+        opts: ["85", "100", "115", "15"],
+        answer: 2,
+        explain: "ToT = (115/100) × 100 = 115. The ToT has IMPROVED — exports are now 15% more expensive relative to imports."
+      },
+      {
+        q: "Currency depreciation causes the Terms of Trade to:",
+        opts: ["Improve — exports cheaper, imports more expensive", "Deteriorate — exports cheaper, imports more expensive", "Stay unchanged — only affects volumes", "Improve — all prices fall"],
+        answer: 1,
+        explain: "Depreciation → export prices fall (Px↓), import prices rise (Pm↑) → ToT = Px/Pm falls → DETERIORATION."
+      },
+      {
+        q: "According to Prebisch-Singer, developing countries dependent on primary exports will experience:",
+        opts: ["A long-run improvement in the Terms of Trade", "A long-run deterioration in the Terms of Trade", "Stable Terms of Trade", "A terms of trade improvement due to rising demand"],
+        answer: 1,
+        explain: "Prebisch-Singer: primary goods have low YED, so prices fall relative to manufactured goods over time → ToT deterioration for primary exporters."
+      },
+      {
+        q: "A deterioration in the Terms of Trade will MOST LIKELY:",
+        opts: ["Raise living standards by making exports more competitive", "Lower living standards by making imports more expensive", "Improve the capital account", "Increase FDI inflows"],
+        answer: 1,
+        explain: "ToT deterioration means imports cost more per unit of exports — raising consumer prices and reducing real income → lower living standards."
+      }
+    ]
+  },
+
+  {
+    id: 26,
+    title: "Trade Liberalisation & Trading Blocs",
+    pack: "Pack 1 · Pages 6–7",
+    notes: `
+<div class="notes-section">
+  <h3>Types of Trading Blocs (In Order of Integration)</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-b">PTA</span><br>Preferential Trading Area</td><td>Preferential (lower) tariff rates for member countries — least integrated.</td></tr>
+    <tr><td><span class="hl hl-b">FTA</span><br>Free Trade Area</td><td>No tariffs/quotas between members; <strong>each country sets its OWN external tariffs</strong>. Examples: ASEAN, USMCA, EFTA.</td></tr>
+    <tr><td><span class="hl hl-y">Customs Union</span></td><td>FTA + <strong>Common External Tariff (CET)</strong> on non-members. Example: EU–Turkey customs union.</td></tr>
+    <tr><td><span class="hl hl-g">Single Market</span></td><td>Customs union + free movement of goods, services, capital AND <strong>labour</strong>. Removes non-tariff barriers. Example: EU Single Market.</td></tr>
+    <tr><td><span class="hl hl-v">Monetary Union</span></td><td>Single market + <strong>shared currency</strong>, central bank, and interest rate. Example: Eurozone.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Trade Creation vs Trade Diversion</h3>
+  <table class="terms-table">
+    <tr>
+      <td><span class="hl hl-g">Trade Creation</span></td>
+      <td>Removal of internal tariffs increases trade within the bloc — allows greater exploitation of comparative advantage → <strong>efficiency gain</strong>.</td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-p">Trade Diversion</span></td>
+      <td>The CET makes imports from non-members more expensive — trade diverts from the global lowest-cost producer to the lowest-cost producer <em>within the bloc</em> → <strong>efficiency loss</strong>.</td>
+    </tr>
+  </table>
+  <div class="exam-tip"><strong>⭐ Exam tip:</strong> Trade diversion is the main economic case AGAINST trading blocs. If trade diversion > trade creation, the bloc reduces overall economic welfare.</div>
+</div>
+
+<div class="notes-section">
+  <h3>WTO — Functions</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-y">Negotiation</span> — facilitates trade negotiations to reduce barriers multilaterally</li>
+    <li><span class="hl hl-y">Dispute Settlement</span> — resolves trade disputes through a rules-based system (e.g. US vs China tariff disputes)</li>
+    <li><span class="hl hl-y">Monitoring</span> — checks member countries comply with WTO rules and commitments</li>
+    <li><span class="hl hl-b">Technical Assistance</span> — helps developing countries participate in global trade (capacity building)</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Rules of Origin</h3>
+  <div class="callout">
+    <strong>Rules of Origin</strong> prevent FTAs being undermined by re-exporting. A minimum % of a good's value must originate from a member state to qualify for tariff-free trade within the FTA. This adds compliance costs for firms but prevents non-members exploiting the FTA.
+  </div>
+</div>`,
+
+    graphs: [
+      {
+        title: "Trade Creation vs Trade Diversion",
+        svg: `<svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg" style="max-width:420px">
+  <!-- Axes -->
+  <line x1="50" y1="210" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="210" x2="390" y2="210" stroke="#333" stroke-width="1.5"/>
+  <!-- Supply line (upward sloping domestic) -->
+  <line x1="50" y1="180" x2="250" y2="50" stroke="#1565c0" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="255" y="48" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">S domestic</text>
+  <!-- World price (lowest) -->
+  <line x1="50" y1="140" x2="390" y2="140" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="295" y="136" font-size="11" fill="#2e7d32" font-family="Inter,sans-serif">P world (lowest)</text>
+  <!-- Bloc price -->
+  <line x1="50" y1="115" x2="390" y2="115" stroke="#e65100" stroke-width="1.5"/>
+  <text x="295" y="111" font-size="11" fill="#e65100" font-family="Inter,sans-serif">P bloc (CET)</text>
+  <!-- Original tariff price -->
+  <line x1="50" y1="90" x2="390" y2="90" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="295" y="86" font-size="11" fill="#c62828" font-family="Inter,sans-serif">P with tariff</text>
+  <!-- Trade creation area -->
+  <rect x="130" y="116" width="70" height="23" fill="rgba(46,125,50,0.15)" stroke="rgba(46,125,50,0.5)" stroke-width="1"/>
+  <text x="140" y="131" font-size="9" fill="#2e7d32" font-family="Inter,sans-serif">Creation</text>
+  <!-- Trade diversion area -->
+  <rect x="200" y="116" width="60" height="23" fill="rgba(198,40,40,0.1)" stroke="rgba(198,40,40,0.4)" stroke-width="1"/>
+  <text x="205" y="131" font-size="9" fill="#c62828" font-family="Inter,sans-serif">Diversion</text>
+  <!-- Axis labels -->
+  <text x="200" y="228" font-size="11" fill="#666" font-family="Inter,sans-serif">Quantity →</text>
+  <text x="5" y="130" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,130)">Price (£)</text>
+</svg>`,
+        note: "Trade creation (green) = efficiency gain. Trade diversion (red) = inefficiency — imports from bloc instead of cheaper world source."
+      }
+    ],
+
+    flashcards: [
+      ["List the 5 types of trading blocs in order of integration", "1. PTA 2. FTA 3. Customs Union 4. Single Market 5. Monetary Union"],
+      ["What is the key difference between an FTA and a Customs Union?", "A Customs Union has a Common External Tariff (CET) on non-members; in an FTA, each member sets its own external tariffs."],
+      ["What is trade creation?", "When joining a trading bloc removes internal tariffs, increasing trade between members and allowing greater exploitation of comparative advantages — an efficiency gain."],
+      ["What is trade diversion?", "When the CET diverts trade from the global lowest-cost producer to a higher-cost producer within the bloc — an efficiency loss."],
+      ["Why is trade diversion considered inefficient?", "Resources are not allocated to the world's most efficient producer — the bloc's CET artificially protects less efficient member producers."],
+      ["State 4 functions of the WTO", "1. Negotiation 2. Dispute Settlement 3. Monitoring 4. Technical Assistance to developing countries"],
+      ["What is a Single Market?", "Free movement of goods, services, capital AND labour — removes both tariff and non-tariff barriers (technical, physical, fiscal)."],
+      ["What are Rules of Origin and why do they exist?", "Rules requiring a minimum % of a product to originate from a member state to qualify for tariff-free trade — prevents non-members using FTA benefits by re-exporting."],
+      ["What is a monetary union?", "Countries share a single currency, central bank and interest rate — e.g. Eurozone. Eliminates exchange rate risk but removes monetary policy independence."],
+      ["Why might trade diversion outweigh trade creation?", "If the CET is very high and the bloc's producers are much less efficient than global producers, diversion effects dominate → net welfare loss from joining the bloc."]
+    ],
+
+    mcq: [
+      {
+        q: "Which type of trading bloc involves a Common External Tariff (CET)?",
+        opts: ["Free Trade Area", "Preferential Trading Area", "Customs Union", "Monetary Union"],
+        answer: 2,
+        explain: "A Customs Union = FTA + CET. All members impose the same tariff on imports from non-member countries."
+      },
+      {
+        q: "Trade diversion occurs when:",
+        opts: ["Internal tariffs are removed, increasing trade between members", "Imports are diverted from the lowest-cost world producer to a higher-cost bloc producer due to the CET", "A country exports more to third countries", "The WTO reduces trade barriers globally"],
+        answer: 1,
+        explain: "The CET makes imports from the most efficient global producer more expensive than imports from a less efficient bloc member — diverting trade inefficiently."
+      },
+      {
+        q: "Which of the following is NOT a function of the WTO?",
+        opts: ["Dispute settlement between member countries", "Setting a common external tariff for all members", "Monitoring compliance with trade agreements", "Providing technical assistance to developing countries"],
+        answer: 1,
+        explain: "The WTO does NOT set a CET — that is a feature of customs unions like the EU. The WTO facilitates multilateral trade negotiations and dispute resolution."
+      },
+      {
+        q: "Rules of Origin in an FTA exist to:",
+        opts: ["Prevent members from trading with non-members", "Stop non-members exploiting the FTA by re-exporting through member countries", "Set maximum import quotas", "Define product quality standards"],
+        answer: 1,
+        explain: "Rules of Origin require a minimum % of local content — this stops non-members shipping goods through FTA members to access tariff-free trade."
+      }
+    ]
+  },
+
+  {
+    id: 27,
+    title: "Restrictions on Free Trade",
+    pack: "Pack 1 · Pages 8–9",
+    notes: `
+<div class="notes-section">
+  <h3>Types of Trade Restrictions</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-p">Tariff</span></td><td>Tax on imports — can be ad valorem (% of price) or specific (fixed £ amount). Raises import price, generates government revenue, reduces imports.</td></tr>
+    <tr><td><span class="hl hl-p">Quota</span></td><td>Physical limit on quantity of imports allowed. <strong>No government revenue</strong> (unlike tariff) — rent goes to importers.</td></tr>
+    <tr><td><span class="hl hl-o">Subsidy</span></td><td>Government payment to domestic producers — lowers their costs → increases domestic supply → undercuts imports.</td></tr>
+    <tr><td><span class="hl hl-p">NTBs</span></td><td>Non-Tariff Barriers: technical/product standards, environmental standards, preferential procurement, trade embargoes.</td></tr>
+    <tr><td><span class="hl hl-o">Dumping</span></td><td>Foreign firms selling below production cost in domestic market — anti-competitive and destroys domestic industry.</td></tr>
+    <tr><td><span class="hl hl-p">Exchange Controls</span></td><td>Government limits on foreign exchange transactions — restricts ability to buy imports.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Arguments FOR Protectionism</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-y">Infant industry argument</span> — protect new industries until they exploit economies of scale and can compete internationally</li>
+    <li><span class="hl hl-y">Sunset industry argument</span> — slow the decline of dying industries to reduce structural unemployment</li>
+    <li><span class="hl hl-b">National security</span> — protect strategic industries (defence, food, energy) from foreign dependency</li>
+    <li><span class="hl hl-o">Anti-dumping</span> — prevent predatory pricing by foreign firms</li>
+    <li>Diversification — reduce over-dependence on one product (primary product dependency)</li>
+    <li>Improve Balance of Payments — reduce trade deficit</li>
+    <li>Tax revenue — tariffs important for developing countries with small income tax base</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Problems with Protectionism</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-p">Higher prices for consumers</span> — regressive effect (hits low-income earners hardest)</li>
+    <li>Less consumer choice</li>
+    <li>Over-reliance → <span class="hl hl-p">long-run inefficiency</span> — domestic industries don't face competitive pressure</li>
+    <li><span class="hl hl-p">Risk of retaliation</span> — trade wars (e.g. US–China) can harm all parties</li>
+    <li>Increased income inequality — may protect capital-intensive industries, not labour</li>
+    <li>Shadow markets / smuggling incentives</li>
+  </ul>
+</div>
+
+<div class="exam-tip"><strong>⭐ Exam tip — Tariff vs Quota:</strong> The key difference is that a <strong>quota generates no government revenue</strong> — the equivalent of area 3 in the tariff diagram becomes an extra welfare loss. Quotas are generally considered more distortionary.</div>`,
+
+    graphs: [
+      {
+        title: "Effect of a Tariff — Welfare Analysis",
+        svg: `<svg viewBox="0 0 430 280" xmlns="http://www.w3.org/2000/svg" style="max-width:430px">
+  <!-- Axes -->
+  <line x1="50" y1="240" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="240" x2="400" y2="240" stroke="#333" stroke-width="1.5"/>
+  <!-- Supply domestic (upward) -->
+  <line x1="50" y1="220" x2="280" y2="40" stroke="#1565c0" stroke-width="2"/>
+  <text x="284" y="38" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">S dom</text>
+  <!-- Demand (downward) -->
+  <line x1="100" y1="40" x2="380" y2="240" stroke="#c62828" stroke-width="2"/>
+  <text x="382" y="243" font-size="11" fill="#c62828" font-family="Inter,sans-serif">D</text>
+  <!-- World price line -->
+  <line x1="50" y1="170" x2="400" y2="170" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="305" y="165" font-size="11" fill="#2e7d32" font-family="Inter,sans-serif">P world</text>
+  <!-- Tariff price line -->
+  <line x1="50" y1="135" x2="400" y2="135" stroke="#e65100" stroke-width="2"/>
+  <text x="305" y="130" font-size="11" fill="#e65100" font-family="Inter,sans-serif">P world + tariff</text>
+  <!-- Vertical lines for quantities -->
+  <line x1="143" y1="135" x2="143" y2="240" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="185" y1="170" x2="185" y2="240" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="245" y1="135" x2="245" y2="240" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="290" y1="170" x2="290" y2="240" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Welfare areas -->
+  <!-- Area 1: producer surplus gain -->
+  <polygon points="50,135 50,170 143,170 143,135" fill="rgba(46,125,50,0.25)" stroke="none"/>
+  <text x="68" y="158" font-size="11" font-weight="bold" fill="#2e7d32" font-family="Inter,sans-serif">1</text>
+  <!-- Area 2: DWL left -->
+  <polygon points="143,135 143,170 185,170" fill="rgba(255,152,0,0.3)" stroke="none"/>
+  <text x="152" y="163" font-size="11" font-weight="bold" fill="#e65100" font-family="Inter,sans-serif">2</text>
+  <!-- Area 3: govt revenue -->
+  <polygon points="185,135 185,170 245,170 245,135" fill="rgba(21,101,192,0.2)" stroke="none"/>
+  <text x="204" y="158" font-size="11" font-weight="bold" fill="#1565c0" font-family="Inter,sans-serif">3</text>
+  <!-- Area 4: DWL right -->
+  <polygon points="245,135 245,170 290,170" fill="rgba(255,152,0,0.3)" stroke="none"/>
+  <text x="258" y="163" font-size="11" font-weight="bold" fill="#e65100" font-family="Inter,sans-serif">4</text>
+  <!-- Quantity labels -->
+  <text x="135" y="254" font-size="10" fill="#666" font-family="Inter,sans-serif">Q1</text>
+  <text x="177" y="254" font-size="10" fill="#666" font-family="Inter,sans-serif">Q2</text>
+  <text x="237" y="254" font-size="10" fill="#666" font-family="Inter,sans-serif">Q3</text>
+  <text x="282" y="254" font-size="10" fill="#666" font-family="Inter,sans-serif">Q4</text>
+  <!-- Axis labels -->
+  <text x="210" y="272" font-size="11" fill="#666" font-family="Inter,sans-serif">Quantity →</text>
+  <text x="5" y="140" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,140)">Price (£)</text>
+  <!-- Legend -->
+  <rect x="55" y="20" width="10" height="10" fill="rgba(46,125,50,0.25)"/>
+  <text x="68" y="29" font-size="10" fill="#333" font-family="Inter,sans-serif">Area 1: Producer surplus gain</text>
+  <rect x="55" y="35" width="10" height="10" fill="rgba(21,101,192,0.2)"/>
+  <text x="68" y="44" font-size="10" fill="#333" font-family="Inter,sans-serif">Area 3: Govt revenue</text>
+  <rect x="55" y="50" width="10" height="10" fill="rgba(255,152,0,0.3)"/>
+  <text x="68" y="59" font-size="10" fill="#333" font-family="Inter,sans-serif">Areas 2+4: Net welfare (DWL) loss</text>
+</svg>`,
+        note: "Net welfare loss = Areas 2+4. Consumer surplus falls by 1+2+3+4. Producer surplus rises by 1. Government gains 3. Net loss: 2+4."
+      }
+    ],
+
+    flashcards: [
+      ["What is a tariff and what are its effects?", "A tax on imports. Effects: raises import price, reduces quantity imported, increases domestic production, generates government revenue, causes net welfare loss (areas 2+4)."],
+      ["What is the net welfare loss from a tariff?", "Areas 2+4 on the tariff diagram — the deadweight loss NOT offset by producer surplus gain (area 1) or government revenue (area 3)."],
+      ["How does a quota differ from a tariff in terms of welfare?", "A quota generates NO government revenue — the equivalent of area 3 becomes an additional net welfare loss. Quotas are generally more distortionary."],
+      ["What is the infant industry argument for protectionism?", "New industries need temporary protection (tariffs/subsidies) to grow large enough to exploit economies of scale and become internationally competitive."],
+      ["What is the anti-dumping argument?", "Protectionism justified to prevent foreign firms selling below production cost, which would destroy domestic industry — a form of predatory pricing."],
+      ["State 3 problems with protectionism", "Higher consumer prices (regressive), risk of retaliation/trade wars, long-run inefficiency (protected firms lack competitive pressure), reduced consumer choice."],
+      ["What is the sunset industry argument?", "Protect declining industries temporarily to allow smooth adjustment and reduce structural unemployment — not permanent protection."],
+      ["How does a subsidy differ from a tariff as a protectionist measure?", "A subsidy lowers domestic producer costs directly, increasing domestic supply rather than restricting imports. No direct government revenue; costs fall on taxpayers."],
+      ["What are Non-Tariff Barriers (NTBs)?", "Technical/product standards, health & safety requirements, preferential government procurement, environmental standards — all restrict imports without an explicit tariff."],
+      ["Why are tariffs considered regressive?", "They raise prices of goods — a larger share of low-income households' budgets goes on basic goods like food/clothing, so they bear a disproportionately high burden."]
+    ],
+
+    mcq: [
+      {
+        q: "In the tariff diagram, the net welfare loss is represented by:",
+        opts: ["Areas 1+2+3+4", "Area 3 only (government revenue)", "Areas 2+4 (deadweight loss triangles)", "Area 1 (producer surplus gain)"],
+        answer: 2,
+        explain: "Areas 2+4 are deadweight loss triangles — consumer surplus lost that is NOT transferred to producers (area 1) or government (area 3)."
+      },
+      {
+        q: "Compared to a tariff with the same price effect, a quota:",
+        opts: ["Generates more government revenue", "Generates no government revenue, increasing the welfare loss", "Reduces domestic production more", "Always results in more imports"],
+        answer: 1,
+        explain: "A quota produces no government revenue — the equivalent of area 3 in the tariff diagram becomes an extra welfare loss with a quota."
+      },
+      {
+        q: "The infant industry argument for protectionism states that:",
+        opts: ["Old declining industries need permanent protection", "New industries need temporary protection until they can exploit economies of scale", "All domestic industries should be protected", "Protection should only apply to agricultural goods"],
+        answer: 1,
+        explain: "Infant industries need temporary protection to grow and achieve economies of scale — the protection should be removed once they become internationally competitive."
+      },
+      {
+        q: "Which of the following is a Non-Tariff Barrier (NTB)?",
+        opts: ["A 10% ad valorem tariff on car imports", "A quota of 50,000 units per year", "A product safety standard that foreign goods fail to meet", "A 5% export subsidy"],
+        answer: 2,
+        explain: "NTBs include technical/product standards, environmental standards, preferential procurement — they restrict imports indirectly without an explicit tariff."
+      }
+    ]
+  },
+
+  {
+    id: 28,
+    title: "Balance of Payments",
+    pack: "Pack 1 · Pages 10–12",
+    notes: `
+<div class="notes-section">
+  <h3>Structure of the Balance of Payments</h3>
+  <table class="terms-table">
+    <tr>
+      <td><span class="hl hl-y">Current Account</span></td>
+      <td>
+        <strong>1. Trade in goods</strong> (visibles) — exports minus imports of physical products<br>
+        <strong>2. Trade in services</strong> (invisibles) — financial, tourism, insurance<br>
+        <strong>3. Primary income</strong> — investment income, wages (dividends, interest)<br>
+        <strong>4. Secondary income</strong> — transfers, foreign aid, remittances
+      </td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-b">Capital Account</span></td>
+      <td>Acquisition/disposal of non-financial assets; capital transfers (debt forgiveness). Usually small.</td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-g">Financial Account</span></td>
+      <td>FDI, portfolio investment (shares/bonds), banking flows (hot money), change in official FX reserves.</td>
+    </tr>
+  </table>
+  <div class="callout"><strong>Key rule:</strong> The BoP always BALANCES — a current account deficit is offset by a surplus on the capital+financial accounts. A balancing item corrects statistical discrepancies.</div>
+</div>
+
+<div class="notes-section">
+  <h3>Current Account Deficit — Causes</h3>
+  <div class="pro-con">
+    <div class="pro-con-col cons">
+      <h4>Cyclical Causes</h4>
+      <ul>
+        <li>Economic boom → higher consumer incomes → more imports</li>
+        <li>Rising AD pulls in more imports</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Structural Causes</h4>
+      <ul>
+        <li>Low investment → low productivity → poor export competitiveness</li>
+        <li>De-industrialisation → less manufactured export capacity</li>
+        <li>Exchange rate appreciation → exports more expensive, imports cheaper</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Correcting a Current Account Deficit</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-y">Expenditure-switching</span>: depreciation → makes exports cheaper, imports more expensive — depends on <strong>Marshall-Lerner condition</strong></li>
+    <li><span class="hl hl-o">Expenditure-reducing</span>: deflationary fiscal/monetary policy → lower AD → fewer imports, lower inflation</li>
+    <li><span class="hl hl-g">Supply-side policies</span>: improve productivity, competitiveness, infrastructure → long-run export improvement</li>
+    <li>Direct controls: tariffs, quotas on imports</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Marshall-Lerner Condition & J-Curve</h3>
+  <div class="formula-box">
+    <div class="formula-title">Marshall-Lerner Condition</div>
+    For depreciation to IMPROVE the current account:<br>
+    |PED for exports| + |PED for imports| ≥ 1<br><br>
+    If the sum of price elasticities is ≥ 1 → depreciation improves BoP<br>
+    If < 1 → depreciation WORSENS BoP
+  </div>
+  <div class="callout">
+    <strong>J-Curve:</strong> In the <span class="hl hl-p">short run</span>, PEDs are LOW (contracts locked in) → deficit WORSENS after depreciation. In the <span class="hl hl-g">long run</span>, PEDs rise as consumers adjust → ML condition met → deficit IMPROVES. The path traces a J shape.
+  </div>
+</div>`,
+
+    graphs: [
+      {
+        title: "The J-Curve Effect",
+        svg: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+  <!-- Axes -->
+  <line x1="50" y1="190" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="110" x2="380" y2="110" stroke="#333" stroke-width="1.5"/>
+  <!-- Baseline label -->
+  <text x="15" y="114" font-size="10" fill="#666" font-family="Inter,sans-serif">0</text>
+  <!-- J-Curve path -->
+  <path d="M 50,110 L 130,110 Q 150,110 160,145 L 200,165 Q 230,175 260,155 L 310,120 L 360,85 L 380,70" 
+        fill="none" stroke="#1565c0" stroke-width="2.5"/>
+  <!-- Vertical line at depreciation point -->
+  <line x1="130" y1="40" x2="130" y2="190" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="100" y="37" font-size="10" fill="#c62828" font-family="Inter,sans-serif">Depreciation</text>
+  <!-- Zone labels -->
+  <text x="145" y="180" font-size="10" fill="#c62828" font-family="Inter,sans-serif">Short-run</text>
+  <text x="145" y="193" font-size="10" fill="#c62828" font-family="Inter,sans-serif">worsening</text>
+  <text x="300" y="80" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">Long-run</text>
+  <text x="300" y="93" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">improvement</text>
+  <!-- Axis labels -->
+  <text x="180" y="210" font-size="11" fill="#666" font-family="Inter,sans-serif">Time →</text>
+  <text x="5" y="120" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,120)">Current Account Balance</text>
+  <!-- + / - labels -->
+  <text x="32" y="70" font-size="11" fill="#2e7d32" font-family="Inter,sans-serif">+</text>
+  <text x="32" y="160" font-size="11" fill="#c62828" font-family="Inter,sans-serif">−</text>
+</svg>`,
+        note: "Short-run: PEDs low, contracts fixed → deficit worsens. Long-run: PEDs rise, ML condition met → deficit improves. Path = J shape."
+      }
+    ],
+
+    flashcards: [
+      ["Name the 3 accounts of the Balance of Payments", "1. Current Account (goods, services, income, transfers) 2. Capital Account (non-financial assets) 3. Financial Account (FDI, portfolio, hot money)"],
+      ["Why does the Balance of Payments always balance?", "Any current account deficit is financed by a surplus on the capital+financial accounts (borrowing, FDI inflows, selling assets). A statistical balancing item covers any residual."],
+      ["State the Marshall-Lerner Condition", "|PED for exports| + |PED for imports| ≥ 1 for depreciation to IMPROVE the current account."],
+      ["Explain the J-Curve effect", "Short-run: PEDs are low (contracts locked in) → depreciation worsens deficit. Long-run: PEDs rise → ML condition met → deficit improves. Time path traces a J."],
+      ["Give 2 cyclical causes of a current account deficit", "Economic boom increases import demand; rising consumer incomes raise spending on imported goods."],
+      ["Give 2 structural causes of a current account deficit", "Low productivity/investment reducing export competitiveness; de-industrialisation reducing export capacity; exchange rate appreciation."],
+      ["What is expenditure-switching policy?", "Policies that redirect spending from imports to domestically produced goods — e.g. currency depreciation, tariffs. Requires ML condition to be met for depreciation."],
+      ["What is expenditure-reducing policy?", "Deflationary fiscal/monetary policy that reduces AD, cutting import demand — but may cause recession and unemployment."],
+      ["What are the four components of the Current Account?", "1. Trade in goods (visibles) 2. Trade in services (invisibles) 3. Primary income (dividends/interest) 4. Secondary income (transfers/remittances)"],
+      ["What might a current account surplus indicate?", "Strong export competitiveness, high national saving, possibly low domestic consumption. Can also create tensions (others run deficits) and pressure for currency appreciation."]
+    ],
+
+    mcq: [
+      {
+        q: "Which of the following is included in the PRIMARY INCOME component of the current account?",
+        opts: ["Government foreign aid payments", "Tourist spending abroad", "Dividends received from foreign investments", "Imports of manufactured goods"],
+        answer: 2,
+        explain: "Primary income includes investment income (dividends, interest, profits) flowing in and out. Foreign aid is secondary income; tourist spending is services."
+      },
+      {
+        q: "The Marshall-Lerner condition states that depreciation improves the current account if:",
+        opts: ["PED for exports > 1 alone", "PED for imports > 1 alone", "Sum of |PED for exports| + |PED for imports| ≥ 1", "The exchange rate falls by more than 10%"],
+        answer: 2,
+        explain: "ML condition: the SUM of price elasticities of exports and imports (in absolute terms) must be ≥ 1 for depreciation to improve the current account."
+      },
+      {
+        q: "The J-curve effect occurs because:",
+        opts: ["Depreciation always worsens the current account", "In the short run, PEDs are low so depreciation worsens the deficit before long-run improvement", "The exchange rate rises after a depreciation", "Domestic prices fall immediately after depreciation"],
+        answer: 1,
+        explain: "Short-run contracts are fixed and PEDs are low → volumes don't adjust quickly → price effect worsens deficit. Long-run PEDs rise → improvement."
+      },
+      {
+        q: "An expenditure-reducing policy to correct a current account deficit involves:",
+        opts: ["Currency depreciation to make imports expensive", "Deflationary fiscal/monetary policy to reduce AD and import demand", "Tariffs on imports", "Subsidies to boost exports"],
+        answer: 1,
+        explain: "Expenditure-reducing = cutting aggregate demand (higher taxes, less spending, higher interest rates) → lower income → less import spending."
+      }
+    ]
+  },
+
+  {
+    id: 29,
+    title: "Exchange Rate Systems",
+    pack: "Pack 1 · Pages 13–15",
+    notes: `
+<div class="notes-section">
+  <h3>Types of Exchange Rate System</h3>
+  <table class="terms-table">
+    <tr>
+      <td><span class="hl hl-b">Freely Floating</span></td>
+      <td>Currency value set purely by market demand and supply. <strong>No central bank intervention</strong>. No exchange rate target. E.g. GBP, USD (since 1971).</td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-y">Managed Floating</span></td>
+      <td>Market forces drive rate day-to-day; central bank intervenes <em>occasionally</em> by buying/selling to smooth volatility or meet an informal target.</td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-o">Fixed/Pegged</span></td>
+      <td>Central bank sets a central rate and intervenes to maintain it — buying/selling currency, using FX reserves. <strong>Adjustable peg</strong> allows devaluation/revaluation. E.g. many Gulf states peg to USD.</td>
+    </tr>
+    <tr>
+      <td><span class="hl hl-v">Currency Board</span></td>
+      <td>Hard peg — domestic currency fully backed by foreign reserves. Cannot issue more domestic currency than FX reserves allow. Removes all monetary policy discretion.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Key Terminology</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-p">Depreciation</span></td><td>Currency FALLS in value in a FLOATING system — market driven.</td></tr>
+    <tr><td><span class="hl hl-p">Devaluation</span></td><td>Currency deliberately LOWERED in a FIXED system — policy decision.</td></tr>
+    <tr><td><span class="hl hl-g">Appreciation</span></td><td>Currency RISES in value in a FLOATING system — market driven.</td></tr>
+    <tr><td><span class="hl hl-g">Revaluation</span></td><td>Currency deliberately RAISED in a FIXED system — policy decision.</td></tr>
+    <tr><td><span class="hl hl-b">Trade-Weighted Index</span></td><td>Effective exchange rate against a basket of currencies weighted by trade importance. More informative than bilateral rate.</td></tr>
+  </table>
+</div>
+
+<div class="notes-section">
+  <h3>Floating vs Fixed — Comparison</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Floating — Advantages</h4>
+      <ul>
+        <li>Independent monetary policy</li>
+        <li>Automatic shock absorption</li>
+        <li>Automatic current account correction</li>
+        <li>No need for large FX reserves</li>
+        <li>Less vulnerable to speculative attacks</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Floating — Disadvantages</h4>
+      <ul>
+        <li>Volatility → uncertainty for trade/investment</li>
+        <li>Currency risk for businesses</li>
+        <li>Inflation via import price rises</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pro-con" style="margin-top:16px">
+    <div class="pro-con-col pros">
+      <h4>Fixed — Advantages</h4>
+      <ul>
+        <li>Price stability and lower inflation</li>
+        <li>Reduced exchange rate risk</li>
+        <li>Discipline on monetary policy</li>
+        <li>Attracts FDI</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Fixed — Disadvantages</h4>
+      <ul>
+        <li>Lacks flexibility to absorb shocks</li>
+        <li>Requires large FX reserves</li>
+        <li>Vulnerable to speculative attacks</li>
+        <li>Lose independent monetary policy</li>
+      </ul>
+    </div>
+  </div>
+</div>`,
+
+    graphs: [
+      {
+        title: "FOREX Market — Exchange Rate Determination",
+        svg: `<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+  <!-- Axes -->
+  <line x1="50" y1="230" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="230" x2="380" y2="230" stroke="#333" stroke-width="1.5"/>
+  <!-- Supply (upward sloping) -->
+  <line x1="60" y1="210" x2="320" y2="40" stroke="#1565c0" stroke-width="2"/>
+  <text x="323" y="38" font-size="11" fill="#1565c0" font-family="Inter,sans-serif">S (£)</text>
+  <!-- Demand (downward sloping) -->
+  <line x1="60" y1="50" x2="360" y2="220" stroke="#c62828" stroke-width="2"/>
+  <text x="362" y="223" font-size="11" fill="#c62828" font-family="Inter,sans-serif">D (£)</text>
+  <!-- Equilibrium -->
+  <circle cx="190" cy="135" r="4" fill="#333"/>
+  <line x1="190" y1="135" x2="190" y2="230" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="135" x2="190" y2="135" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="183" y="247" font-size="10" fill="#666" font-family="Inter,sans-serif">Q*</text>
+  <text x="20" y="139" font-size="10" fill="#666" font-family="Inter,sans-serif">E*</text>
+  <!-- Shift demand right (D2) -->
+  <line x1="130" y1="50" x2="380" y2="200" stroke="#c62828" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.6"/>
+  <text x="382" y="203" font-size="11" fill="#c62828" font-family="Inter,sans-serif" opacity="0.7">D2</text>
+  <!-- New equilibrium -->
+  <circle cx="235" cy="110" r="3" fill="#2e7d32"/>
+  <line x1="235" y1="110" x2="235" y2="230" stroke="#2e7d32" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <line x1="50" y1="110" x2="235" y2="110" stroke="#2e7d32" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+  <text x="20" y="114" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">E2 ↑</text>
+  <!-- Axis labels -->
+  <text x="170" y="250" font-size="11" fill="#666" font-family="Inter,sans-serif">Quantity of £ →</text>
+  <text x="5" y="140" font-size="11" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,140)">Exchange Rate (£/$)</text>
+  <text x="55" y="15" font-size="10" fill="#666" font-family="Inter,sans-serif">D↑ → Appreciation (E2)</text>
+</svg>`,
+        note: "Demand for £ rises (e.g. more exports, higher interest rates, hot money inflows) → D shifts right → £ appreciates."
+      }
+    ],
+
+    flashcards: [
+      ["Distinguish between depreciation and devaluation", "Depreciation = market-driven fall in floating system. Devaluation = deliberate policy decision to lower rate in fixed system."],
+      ["Distinguish between appreciation and revaluation", "Appreciation = market-driven rise in floating system. Revaluation = deliberate policy decision to raise rate in fixed system."],
+      ["State 3 advantages of a freely floating exchange rate", "Independent monetary policy, automatic shock absorption, automatic current account correction, no need for large FX reserves (any 3)."],
+      ["State 3 disadvantages of a fixed exchange rate", "Lack of flexibility, requires large FX reserves, vulnerable to speculative attacks, no independent monetary policy (any 3)."],
+      ["What is a currency board?", "A hard peg where domestic currency is fully backed by foreign reserves — no monetary policy discretion, can only issue currency when FX reserves increase."],
+      ["What causes appreciation of the pound in a floating system?", "Rising UK exports (demand for £), hot money inflows (higher interest rates), rising FDI inflows, speculative buying of £."],
+      ["What causes depreciation of the pound?", "Higher UK import demand (supply of £ rises), capital outflows, lower interest rates (hot money leaves), speculative selling."],
+      ["What is the trade-weighted index?", "Effective exchange rate against a basket of currencies, weighted by the importance of each country in trade — more informative than a single bilateral rate."],
+      ["What is a managed floating exchange rate?", "Market forces set the rate day-to-day; central bank intervenes occasionally (buying/selling) to smooth excessive volatility or target an informal rate."],
+      ["Why might a country choose a fixed exchange rate?", "To reduce exchange rate uncertainty for traders/investors, control inflation (imports priced in stable currency), and signal monetary discipline."]
+    ],
+
+    mcq: [
+      {
+        q: "In a freely floating exchange rate system, the rate is determined by:",
+        opts: ["Central bank buying and selling", "Government fiscal policy", "Market demand and supply of the currency", "The IMF setting rates annually"],
+        answer: 2,
+        explain: "In a freely floating system, the exchange rate is set entirely by market forces — no government or central bank intervention."
+      },
+      {
+        q: "Which term describes a deliberate government decision to lower the exchange rate in a fixed system?",
+        opts: ["Depreciation", "Devaluation", "Appreciation", "Revaluation"],
+        answer: 1,
+        explain: "Devaluation = deliberate lowering of a fixed/pegged exchange rate by the government/central bank (not market driven)."
+      },
+      {
+        q: "An increase in UK interest rates is MOST LIKELY to cause the pound to:",
+        opts: ["Depreciate — investors sell pounds", "Appreciate — hot money flows in seeking higher returns", "Remain unchanged — only trade affects exchange rates", "Depreciate — imports become cheaper"],
+        answer: 1,
+        explain: "Higher UK interest rates attract hot money inflows — foreign investors buy £ to deposit in UK banks, increasing demand for £ → appreciation."
+      },
+      {
+        q: "A key advantage of a fixed exchange rate over a floating rate is:",
+        opts: ["Greater flexibility to respond to economic shocks", "Reduced exchange rate uncertainty for traders and investors", "No need for foreign exchange reserves", "Independent monetary policy"],
+        answer: 1,
+        explain: "Fixed rates eliminate exchange rate volatility, reducing uncertainty for businesses engaged in international trade and for foreign investors."
+      }
+    ]
+  },
+
+  {
+    id: 30,
+    title: "Impact of Exchange Rate Changes",
+    pack: "Pack 1 · Pages 13–15 + Pack 2 · Page 12",
+    notes: `
+<div class="notes-section">
+  <h3>Factors Affecting Currency Demand & Supply</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Demand for £ rises (appreciation)</h4>
+      <ul>
+        <li>UK exports rise → foreign buyers need £</li>
+        <li>Portfolio investment inflows (buying UK shares/bonds)</li>
+        <li>Hot money inflows (higher UK interest rates)</li>
+        <li>FDI inflows into UK</li>
+        <li>Speculative buying of £</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Supply of £ rises (depreciation)</h4>
+      <ul>
+        <li>UK imports rise → UK residents sell £</li>
+        <li>Portfolio investment outflows</li>
+        <li>Hot money outflows (lower UK interest rates)</li>
+        <li>FDI outflows from UK</li>
+        <li>Speculative selling of £</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Effects of Depreciation</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Advantages</h4>
+      <ul>
+        <li><span class="hl hl-g">Exports cheaper</span> → more price competitive internationally</li>
+        <li>Imports more expensive → import substitution, domestic production rises</li>
+        <li>Improves current account <em>if ML condition met</em></li>
+        <li>Attracts FDI — UK assets cheaper in foreign currency</li>
+        <li>Helps reduce current account deficit</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Disadvantages</h4>
+      <ul>
+        <li><span class="hl hl-p">Cost-push inflation</span> — imported raw materials/food more expensive</li>
+        <li>J-curve — current account worsens short-run</li>
+        <li>ToT deterioration — fewer imports per unit of exports</li>
+        <li>Business uncertainty — volatile costs for importers</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Effects of Appreciation</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Advantages</h4>
+      <ul>
+        <li>Cheaper imports → lower inflation</li>
+        <li>ToT improvement</li>
+        <li>Higher real wages / standard of living (imports cheaper)</li>
+        <li>Reduces imported inflation</li>
+      </ul>
+    </div>
+    <div class="pro-con-col cons">
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>Exports more expensive → <span class="hl hl-p">less price competitive</span></li>
+        <li>Worsens current account</li>
+        <li>Sectors lose export demand → unemployment</li>
+        <li><span class="hl hl-p">Resource curse</span> — natural resource boom → appreciation destroys manufacturing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Marshall-Lerner & J-Curve (from Pack 2 p.12)</h3>
+  <div class="formula-box">
+    <div class="formula-title">Marshall-Lerner Condition</div>
+    |PED<sub>X</sub>| + |PED<sub>M</sub>| ≥ 1 → depreciation IMPROVES current account<br>
+    |PED<sub>X</sub>| + |PED<sub>M</sub>| &lt; 1 → depreciation WORSENS current account<br><br>
+    <strong>Why PEDs are low short-run:</strong> Contracts pre-fixed; consumer habits slow to change; no immediate substitutes
+  </div>
+</div>
+
+<div class="exam-tip"><strong>⭐ Exam tip — Resource Curse:</strong> A major natural resource discovery → large FDI inflows → currency appreciates → manufacturing exports become expensive → manufacturing declines. Called "Dutch Disease" (Netherlands after North Sea gas discovery).</div>`,
+
+    graphs: [
+      {
+        title: "J-Curve — Impact of Depreciation on Current Account",
+        svg: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+  <line x1="50" y1="190" x2="50" y2="20" stroke="#333" stroke-width="1.5"/>
+  <line x1="50" y1="115" x2="380" y2="115" stroke="#333" stroke-width="1.5"/>
+  <text x="15" y="119" font-size="10" fill="#666" font-family="Inter,sans-serif">0</text>
+  <path d="M 50,115 L 120,115 Q 140,115 155,148 L 190,168 Q 215,178 240,162 L 280,130 L 330,95 L 370,75" 
+        fill="none" stroke="#1565c0" stroke-width="2.5"/>
+  <line x1="120" y1="35" x1="120" y1="190" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="120" y1="40" x2="120" y2="190" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="88" y="37" font-size="10" fill="#c62828" font-family="Inter,sans-serif">Depreciation</text>
+  <text x="140" y="180" font-size="10" fill="#c62828" font-family="Inter,sans-serif">Worsens (PEDs low)</text>
+  <text x="295" y="85" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">Improves</text>
+  <text x="295" y="98" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">(PEDs rise)</text>
+  <text x="180" y="215" font-size="11" fill="#666" font-family="Inter,sans-serif">Time →</text>
+  <text x="5" y="130" font-size="10" fill="#666" font-family="Inter,sans-serif" transform="rotate(-90 5,130)">CA Balance</text>
+  <text x="35" y="65" font-size="10" fill="#2e7d32" font-family="Inter,sans-serif">+</text>
+  <text x="35" y="165" font-size="10" fill="#c62828" font-family="Inter,sans-serif">−</text>
+</svg>`,
+        note: "Short-run: contracts fixed, PEDs low → deficit worsens. Long-run: PEDs rise, ML condition met → improves."
+      }
+    ],
+
+    flashcards: [
+      ["What 5 factors cause demand for a currency to rise (appreciation)?", "1. Rising exports 2. Portfolio investment inflows 3. Hot money inflows (higher interest rates) 4. FDI inflows 5. Speculative buying"],
+      ["What 5 factors cause supply of a currency to rise (depreciation)?", "1. Rising imports 2. Portfolio investment outflows 3. Hot money outflows (lower interest rates) 4. FDI outflows 5. Speculative selling"],
+      ["What is cost-push inflation from depreciation?", "Imported raw materials/energy become more expensive → firms' costs rise → prices rise. Also imported consumer goods more expensive → CPI rises."],
+      ["How does depreciation affect the current account (short vs long run)?", "Short-run: worsens (PEDs low, ML not met). Long-run: improves if ML condition met (|PEDx| + |PEDm| ≥ 1). Creates J-curve."],
+      ["What is the resource curse / Dutch Disease?", "Natural resource discovery → large FDI/export revenues → currency appreciates → manufacturing becomes uncompetitive → de-industrialisation."],
+      ["How does appreciation affect inflation?", "Appreciation → imports cheaper → lower cost-push inflation → can help central banks hit inflation targets without raising rates."],
+      ["Why might depreciation NOT improve the current account?", "If Marshall-Lerner condition not met (|PEDx|+|PEDm| < 1) — demand for imports/exports is inelastic so volume changes don't outweigh price changes."],
+      ["What happens to the Terms of Trade after depreciation?", "ToT DETERIORATES — export prices fall (cheaper) while import prices rise → can buy fewer imports per unit of exports."],
+      ["What happens to the Terms of Trade after appreciation?", "ToT IMPROVES — export prices rise, imports cheaper → can buy more imports per unit of exports → higher living standards short-term."],
+      ["Why are PEDs low in the short run after a depreciation?", "Existing contracts are fixed; consumers and firms are slow to switch suppliers; it takes time to find alternative products — so volumes barely change initially."]
+    ],
+
+    mcq: [
+      {
+        q: "A rise in UK interest rates is MOST LIKELY to cause:",
+        opts: ["Hot money outflows and depreciation of £", "Hot money inflows and appreciation of £", "Reduced FDI and depreciation", "Reduced inflation only"],
+        answer: 1,
+        explain: "Higher interest rates attract hot money — investors buy £ to access higher returns → demand for £ rises → £ appreciates."
+      },
+      {
+        q: "Depreciation causes cost-push inflation because:",
+        opts: ["Domestic wages rise", "Imported inputs and consumer goods become more expensive", "Export volumes fall", "Government spending increases"],
+        answer: 1,
+        explain: "A weaker £ makes imported raw materials, energy, and consumer goods more expensive → cost-push inflation as production costs rise."
+      },
+      {
+        q: "The resource curse (Dutch Disease) refers to:",
+        opts: ["Natural disasters harming exports", "Natural resource revenues causing currency appreciation that destroys manufacturing", "Dependence on a single commodity export", "Oil price falls damaging oil-exporting economies"],
+        answer: 1,
+        explain: "Resource boom → large inflows → currency appreciates → other export sectors (manufacturing) lose price competitiveness → de-industrialise."
+      },
+      {
+        q: "After depreciation, if |PED exports| + |PED imports| = 0.7, the current account will:",
+        opts: ["Improve, as ML condition is met", "Worsen, as ML condition is not met", "Stay the same", "Improve only in the short run"],
+        answer: 1,
+        explain: "ML requires the sum ≥ 1. Here it = 0.7 < 1 → depreciation WORSENS the current account as volume changes are insufficient to offset price effect."
+      }
+    ]
+  },
+
+  {
+    id: 31,
+    title: "International Competitiveness",
+    pack: "Pack 1 · Page 16",
+    notes: `
+<div class="notes-section">
+  <h3>Key Definitions</h3>
+  <table class="terms-table">
+    <tr><td><span class="hl hl-y">International Competitiveness</span></td><td>The sustained ability to sell goods and services profitably at competitive prices in foreign markets.</td></tr>
+    <tr><td><span class="hl hl-g">Price Competitiveness</span></td><td>Producing at a <em>lower price</em> than international competitors — driven by costs (wages, productivity, exchange rate).</td></tr>
+    <tr><td><span class="hl hl-b">Non-Price Competitiveness</span></td><td>Attracting buyers through <em>quality, design, after-sales service, brand, reliability</em> — not price.</td></tr>
+    <tr><td><span class="hl hl-o">Relative Unit Labour Costs</span></td><td>Labour cost per unit of output. ULC = wages ÷ productivity. <strong>Key measure of price competitiveness.</strong></td></tr>
+    <tr><td><span class="hl hl-v">Global Competitiveness Index</span></td><td>WEF indicator covering a wide range of price and non-price factors — infrastructure, institutions, innovation, education.</td></tr>
+  </table>
+  <div class="formula-box">
+    <div class="formula-title">Unit Labour Cost</div>
+    ULC = Wage Rate ÷ Output per Worker (Productivity)<br>
+    Lower ULC = More price competitive
+  </div>
+</div>
+
+<div class="notes-section">
+  <h3>Benefits of Being Competitive</h3>
+  <ul class="note-list">
+    <li><span class="hl hl-g">Stronger trade performance</span> — smaller trade deficit or larger surplus</li>
+    <li>Export-led growth → positive <span class="hl hl-g">multiplier effect</span> → higher real incomes and living standards</li>
+    <li>Lower unemployment — domestic and export industries thriving</li>
+    <li>Increased FDI inflows — foreign firms invest in competitive economies</li>
+    <li>Fiscal dividends — higher tax revenues from growth → fund public services</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Consequences of Being Uncompetitive</h3>
+  <ul class="note-list">
+    <li>Larger trade deficit → negative multiplier → lower growth</li>
+    <li><span class="hl hl-p">Structural unemployment</span> — industries decline without competitive pressure</li>
+    <li>Economic stagnation / decline</li>
+    <li>Rising income inequality — competitive sectors thrive while others decline</li>
+    <li>Downward pressure on currency (current account deficit worsens)</li>
+  </ul>
+</div>
+
+<div class="notes-section">
+  <h3>Strategies to Improve Competitiveness</h3>
+  <div class="pro-con">
+    <div class="pro-con-col pros">
+      <h4>Macro / Government Policies</h4>
+      <ul>
+        <li>Stable macroeconomic environment, low inflation</li>
+        <li>Competitive exchange rate (avoid overvaluation)</li>
+        <li>Competitive tax environment (attract FDI)</li>
+        <li>Strong institutions / rule of law</li>
+      </ul>
+    </div>
+    <div class="pro-con-col pros">
+      <h4>Supply-Side Policies</h4>
+      <ul>
+        <li>Education and training → human capital investment</li>
+        <li>R&D funding → innovation and technology</li>
+        <li>Infrastructure investment (transport, energy)</li>
+        <li>Skilled migration to fill gaps</li>
+        <li>Market competition → removes inefficiency</li>
+        <li>Enterprise support → reduce red tape</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="exam-tip"><strong>⭐ Exam tip:</strong> Non-price competitiveness is crucial for A-level evaluation. Germany maintains a trade surplus despite high wages because of <em>non-price</em> factors — engineering quality, reliability, brand reputation. Don't just write "cut wages to compete."</div>`,
+
+    graphs: [],
+
+    flashcards: [
+      ["Define international competitiveness", "The sustained ability to sell goods and services profitably at competitive prices in international markets."],
+      ["What are relative unit labour costs?", "Labour cost per unit of output = Wage Rate ÷ Productivity. Lower unit labour costs → greater price competitiveness."],
+      ["How can a country reduce unit labour costs?", "1. Reduce wage growth (below productivity growth) 2. Raise productivity through investment, training, technology — the preferred long-run approach."],
+      ["Distinguish price from non-price competitiveness", "Price: lower cost than rivals. Non-price: better quality, design, brand, delivery, after-sales service — e.g. German engineering, luxury Swiss watches."],
+      ["Give 3 benefits of being internationally competitive", "Smaller trade deficit, export-led growth with multiplier effects, lower unemployment, more FDI inflows, higher tax revenues (any 3)."],
+      ["Give 3 consequences of being internationally uncompetitive", "Larger trade deficit, structural unemployment, economic stagnation, rising inequality, downward pressure on currency (any 3)."],
+      ["Give 4 strategies to improve international competitiveness", "Education/training (human capital), R&D/innovation, infrastructure investment, stable macroeconomics, competitive exchange rate, supply-side deregulation (any 4)."],
+      ["What is the Global Competitiveness Index?", "WEF indicator measuring a wide range of factors: infrastructure, institutions, innovation, education, financial markets, goods/labour market efficiency."],
+      ["Why is non-price competitiveness important for evaluation?", "Germany has high wages but a large trade surplus — because quality, reliability, and brand command premium prices. Price alone doesn't determine competitiveness."],
+      ["How does a depreciation affect price competitiveness?", "Depreciation → exports cheaper in foreign currency → improved price competitiveness. But if inflation follows (cost-push), the gain may be eroded."]
+    ],
+
+    mcq: [
+      {
+        q: "Unit Labour Cost is calculated as:",
+        opts: ["Total wages ÷ number of workers", "Wage rate ÷ output per worker (productivity)", "GDP ÷ employment", "Export price ÷ import price"],
+        answer: 1,
+        explain: "ULC = Wage Rate ÷ Productivity. Measures the labour cost of producing each unit — the key measure of price competitiveness."
+      },
+      {
+        q: "Germany maintains large trade surpluses despite high wages due to:",
+        opts: ["Currency undervaluation", "Low interest rates", "Strong non-price competitiveness (quality, engineering, brand)", "Protectionist tariffs"],
+        answer: 2,
+        explain: "Germany's competitiveness comes from non-price factors — world-class engineering, reliability, and brand reputation allow premium pricing."
+      },
+      {
+        q: "Which policy is MOST LIKELY to improve long-run international competitiveness?",
+        opts: ["Devaluing the currency annually", "Increasing tariffs on imports", "Investing in education, training, and R&D", "Raising interest rates"],
+        answer: 2,
+        explain: "Long-run competitiveness comes from raising productivity and non-price factors — education, R&D, and innovation are the most effective policies."
+      },
+      {
+        q: "A country that is internationally uncompetitive will MOST LIKELY experience:",
+        opts: ["A trade surplus and low unemployment", "A trade deficit and structural unemployment", "Rising FDI inflows", "Currency appreciation"],
+        answer: 1,
+        explain: "Uncompetitive economies export less, import more → trade deficit. Declining sectors cause structural unemployment."
+      }
+    ]
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentView: 'home',
+  currentChapterId: null,
+  currentTab: 'notes',
+  fc: { index: 0, revealed: false, scores: {} },
+  mcqAnswers: {},
+  mcqSubmitted: {},
+  finalQuiz: { answers: {}, submitted: false },
+  completed: new Set()
+};
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  renderNav();
+  renderHome();
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function renderNav() {
+  const container = document.getElementById('navLinks');
+  container.innerHTML = CHAPTERS.map(ch => `
+    <div class="nav-link ${state.currentChapterId === ch.id ? 'active' : ''} ${state.completed.has(ch.id) ? 'done' : ''}"
+         onclick="loadChapter(${ch.id})">
+      <span class="nav-ch">Ch.${ch.id}</span>
+      <span>${ch.title}</span>
+      <span class="nav-check">${state.completed.has(ch.id) ? '✓' : ''}</span>
+    </div>
+  `).join('');
+
+  const count = state.completed.size;
+  document.getElementById('progressText').textContent = `${count} / 10`;
+  document.getElementById('progressFill').style.width = `${count * 10}%`;
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function renderHome() {
+  state.currentChapterId = null;
+  state.currentView = 'home';
+  renderNav();
+  document.getElementById('view').innerHTML = `
+    <div class="home-hero">
+      <h2>Economics Theme 4<br>Revision Guide</h2>
+      <p>Complete, exam-focused notes for all 10 chapters. Study the notes, test yourself with flashcards, then tackle the chapter quiz. Finish with the full 40-question final exam.</p>
+    </div>
+    <div class="chapter-grid">
+      ${CHAPTERS.map(ch => `
+        <div class="chapter-card ${state.completed.has(ch.id) ? 'done' : ''}" onclick="loadChapter(${ch.id})">
+          <div class="card-num">Chapter ${ch.id}</div>
+          <div class="card-title">${ch.title}</div>
+          <div class="card-meta">${ch.flashcards.length} flashcards · ${ch.mcq.length} MCQs · ${ch.pack}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ============================================================
+// CHAPTER
+// ============================================================
+function loadChapter(id) {
+  state.currentChapterId = id;
+  state.currentView = 'chapter';
+  state.currentTab = 'notes';
+  state.fc = { index: 0, revealed: false, scores: state.fc.scores };
+  if (!state.fc.scores[id]) state.fc.scores[id] = { correct: 0, wrong: 0, seen: new Set() };
+  renderNav();
+  renderChapter();
+}
+
+function renderChapter() {
+  const ch = CHAPTERS.find(c => c.id === state.currentChapterId);
+  document.getElementById('view').innerHTML = `
+    <div class="chapter-view">
+      <div class="chapter-top">
+        <div class="ch-label">CHAPTER ${ch.id} · EDEXCEL THEME 4</div>
+        <h2>${ch.title}</h2>
+        <div class="pack-ref">
+          <span>📄 ${ch.pack}</span>
+          <span>${ch.flashcards.length} flashcards</span>
+          <span>${ch.mcq.length} MCQs</span>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn ${state.currentTab==='notes'?'active':''}" onclick="switchTab('notes')">Notes</button>
+        <button class="tab-btn ${state.currentTab==='flashcards'?'active':''}" onclick="switchTab('flashcards')">Flashcards</button>
+        <button class="tab-btn ${state.currentTab==='quiz'?'active':''}" onclick="switchTab('quiz')">Chapter Quiz</button>
+      </div>
+      <div id="tabContent"></div>
+    </div>
+  `;
+  renderTabContent();
+}
+
+function switchTab(tab) {
+  state.currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['notes','flashcards','quiz'][i] === tab);
+  });
+  if (tab === 'flashcards') {
+    state.fc.index = 0;
+    state.fc.revealed = false;
+  }
+  renderTabContent();
+}
+
+function renderTabContent() {
+  const ch = CHAPTERS.find(c => c.id === state.currentChapterId);
+  const container = document.getElementById('tabContent');
+  if (!container) return;
+
+  if (state.currentTab === 'notes') {
+    container.innerHTML = ch.notes + renderGraphs(ch) + renderChapterCTA(ch.id);
+  } else if (state.currentTab === 'flashcards') {
+    renderFlashcardsTab(container, ch);
+  } else {
+    renderChapterMCQ(container, ch);
+  }
+}
+
+function renderGraphs(ch) {
+  if (!ch.graphs || ch.graphs.length === 0) return '';
+  return ch.graphs.map(g => `
+    <div class="notes-section">
+      <h3>Key Diagram — ${g.title}</h3>
+      <div class="graph-container">
+        <div class="graph-title">${g.title}</div>
+        ${g.svg}
+        <div class="graph-note">${g.note}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderChapterCTA(id) {
+  return `
+    <div class="chapter-cta">
+      <button class="btn-primary" onclick="markDone(${id})">
+        ${state.completed.has(id) ? '✓ Completed' : 'Mark as Complete'}
+      </button>
+      <button class="btn-secondary" onclick="switchTab('flashcards')">Go to Flashcards →</button>
+    </div>
+  `;
+}
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function renderFlashcardsTab(container, ch) {
+  const sc = state.fc.scores[ch.id] || { correct: 0, wrong: 0, seen: new Set() };
+  const total = ch.flashcards.length;
+  const idx = state.fc.index;
+
+  if (idx >= total) {
+    // Summary
+    container.innerHTML = `
+      <div class="fc-score">
+        <div>Flashcards Complete!</div>
+        <div class="score-num" style="color:${sc.correct >= total*0.7?'#2e7d32':'#c62828'}">${sc.correct}/${total}</div>
+        <div style="color:var(--muted);font-size:14px">${Math.round(sc.correct/total*100)}% correct</div>
+        <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="restartFC()">Restart Flashcards</button>
+          <button class="btn-secondary" onclick="switchTab('quiz')">Take Chapter Quiz →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const card = ch.flashcards[idx];
+  const dots = ch.flashcards.map((_, i) => {
+    let cls = '';
+    if (i === idx) cls = 'current';
+    else if (sc.seen && sc.seen.has && sc.seen.has(i)) cls = 'correct';
+    return `<div class="fc-dot ${cls}"></div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="flashcard-progress">${dots}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;display:flex;justify-content:space-between">
+      <span>Card ${idx+1} of ${total}</span>
+      <span>✓ ${sc.correct} correct so far</span>
+    </div>
+    <div class="flashcard" id="fc-card" onclick="revealFC()">
+      <div class="fc-label">Question</div>
+      <div class="fc-q">${card[0]}</div>
+      <div class="fc-a ${state.fc.revealed ? 'show' : ''}" id="fc-ans">${card[1]}</div>
+      ${!state.fc.revealed ? '<div class="fc-hint">Click to reveal answer</div>' : ''}
+    </div>
+    ${state.fc.revealed ? `
+      <div class="fc-btns">
+        <button class="fc-btn fc-btn-wrong" onclick="markFC(false)">✗ Didn't know</button>
+        <button class="fc-btn fc-btn-got" onclick="markFC(true)">✓ Got it</button>
+      </div>
+    ` : ''}
+    <div class="fc-nav">
+      <button onclick="prevFC()" ${idx === 0 ? 'disabled' : ''}>← Back</button>
+      <span>${idx+1} / ${total}</span>
+      <button onclick="skipFC()">Skip →</button>
+    </div>
+  `;
+}
+
+function revealFC() {
+  if (state.fc.revealed) return;
+  state.fc.revealed = true;
+  renderTabContent();
+}
+
+function markFC(correct) {
+  const ch = CHAPTERS.find(c => c.id === state.currentChapterId);
+  const sc = state.fc.scores[ch.id];
+  if (!sc.seen) sc.seen = new Set();
+  sc.seen.add(state.fc.index);
+  if (correct) sc.correct++;
+  else sc.wrong++;
+  state.fc.index++;
+  state.fc.revealed = false;
+  renderTabContent();
+}
+
+function skipFC() {
+  const ch = CHAPTERS.find(c => c.id === state.currentChapterId);
+  if (state.fc.index < ch.flashcards.length) {
+    state.fc.index++;
+    state.fc.revealed = false;
+    renderTabContent();
+  }
+}
+
+function prevFC() {
+  if (state.fc.index > 0) {
+    state.fc.index--;
+    state.fc.revealed = false;
+    renderTabContent();
+  }
+}
+
+function restartFC() {
+  const id = state.currentChapterId;
+  state.fc.scores[id] = { correct: 0, wrong: 0, seen: new Set() };
+  state.fc.index = 0;
+  state.fc.revealed = false;
+  renderTabContent();
+}
+
+// ============================================================
+// CHAPTER MCQ
+// ============================================================
+function renderChapterMCQ(container, ch) {
+  const submitted = state.mcqSubmitted[ch.id];
+  const answers = state.mcqAnswers[ch.id] || {};
+
+  let score = 0;
+  if (submitted) {
+    ch.mcq.forEach((q,i) => { if (answers[i] === q.answer) score++; });
+  }
+
+  container.innerHTML = `
+    <div class="mcq-section">
+      <h3>Chapter ${ch.id} Quiz</h3>
+      ${ch.mcq.map((q, qi) => `
+        <div class="mcq-q">
+          <div class="q-text">${qi+1}. ${q.q}</div>
+          ${q.opts.map((opt, oi) => {
+            let cls = '';
+            if (submitted) {
+              if (oi === q.answer) cls = 'correct';
+              else if (answers[qi] === oi && oi !== q.answer) cls = 'wrong';
+            } else if (answers[qi] === oi) cls = 'selected';
+            return `
+              <div class="mcq-option ${cls}" onclick="${submitted ? '' : `selectMCQ(${ch.id},${qi},${oi})`}">
+                <span>${String.fromCharCode(65+oi)}.</span> ${opt}
+              </div>
+            `;
+          }).join('')}
+          ${submitted ? `<div class="mcq-explanation show">💡 ${q.explain}</div>` : ''}
+        </div>
+      `).join('')}
+      ${!submitted ? `
+        <button class="mcq-submit" onclick="submitChapterMCQ(${ch.id})">Submit Answers</button>
+      ` : `
+        <div class="mcq-result" style="background:${score >= ch.mcq.length*0.75 ? 'var(--hl-green)' : 'var(--hl-pink)'}">
+          You scored ${score} / ${ch.mcq.length} — ${Math.round(score/ch.mcq.length*100)}%
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn-secondary" onclick="retryChapterMCQ(${ch.id})">Retry Quiz</button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function selectMCQ(chId, qi, oi) {
+  if (!state.mcqAnswers[chId]) state.mcqAnswers[chId] = {};
+  state.mcqAnswers[chId][qi] = oi;
+  renderTabContent();
+}
+
+function submitChapterMCQ(chId) {
+  state.mcqSubmitted[chId] = true;
+  renderTabContent();
+}
+
+function retryChapterMCQ(chId) {
+  state.mcqAnswers[chId] = {};
+  state.mcqSubmitted[chId] = false;
+  renderTabContent();
+}
+
+function markDone(id) {
+  state.completed.add(id);
+  renderNav();
+  renderTabContent();
+}
+
+// ============================================================
+// FINAL QUIZ
+// ============================================================
+function showFinalQuiz() {
+  state.currentView = 'finalquiz';
+  state.currentChapterId = null;
+  renderNav();
+
+  // Build 40 questions — 4 per chapter
+  const allQ = [];
+  CHAPTERS.forEach(ch => {
+    ch.mcq.forEach(q => allQ.push({...q, chId: ch.id, chTitle: ch.title}));
+  });
+
+  const fq = state.finalQuiz;
+
+  let score = 0;
+  if (fq.submitted) {
+    allQ.forEach((q,i) => { if (fq.answers[i] === q.answer) score++; });
+  }
+
+  document.getElementById('view').innerHTML = `
+    <div class="final-quiz-header">
+      <h2>Final Exam — All 10 Chapters</h2>
+      <p style="color:var(--muted);font-size:14px">${allQ.length} questions across all chapters</p>
+    </div>
+    ${fq.submitted ? `
+      <div class="mcq-result" style="background:${score >= allQ.length*0.75 ? 'var(--hl-green)' : 'var(--hl-pink)'}; padding:20px; border-radius:8px; margin-bottom:32px; text-align:center; font-size:20px; font-weight:600;">
+        Final Score: ${score} / ${allQ.length} — ${Math.round(score/allQ.length*100)}%
+      </div>
+    ` : ''}
+    ${allQ.map((q, qi) => {
+      const submitted = fq.submitted;
+      const ans = fq.answers[qi];
+      return `
+        <div class="mcq-q">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase">${q.chTitle}</div>
+          <div class="q-text">${qi+1}. ${q.q}</div>
+          ${q.opts.map((opt, oi) => {
+            let cls = '';
+            if (submitted) {
+              if (oi === q.answer) cls = 'correct';
+              else if (ans === oi && oi !== q.answer) cls = 'wrong';
+            } else if (ans === oi) cls = 'selected';
+            return `
+              <div class="mcq-option ${cls}" onclick="${submitted ? '' : `selectFinalQ(${qi},${oi})`}">
+                <span>${String.fromCharCode(65+oi)}.</span> ${opt}
+              </div>
+            `;
+          }).join('')}
+          ${submitted ? `<div class="mcq-explanation show">💡 ${q.explain}</div>` : ''}
+        </div>
+      `;
+    }).join('')}
+    ${!fq.submitted ? `
+      <button class="mcq-submit" onclick="submitFinalQuiz()">Submit Final Exam</button>
+    ` : `
+      <button class="btn-secondary" style="margin-top:16px" onclick="retryFinalQuiz()">Retry Final Exam</button>
+    `}
+  `;
+}
+
+function selectFinalQ(qi, oi) {
+  state.finalQuiz.answers[qi] = oi;
+  showFinalQuiz();
+}
+
+function submitFinalQuiz() {
+  state.finalQuiz.submitted = true;
+  showFinalQuiz();
+  window.scrollTo(0,0);
+}
+
+function retryFinalQuiz() {
+  state.finalQuiz = { answers: {}, submitted: false };
+  showFinalQuiz();
+}
+
+// Add selected style
+const style = document.createElement('style');
+style.textContent = `.mcq-option.selected { border-color: #1565c0; background: var(--hl-blue); }`;
+document.head.appendChild(style);
+
+init();
+</script>
+</body>
+</html>
